@@ -354,6 +354,44 @@
     }
     .qa-card .qa-link:hover { color: var(--brand-red-deep); text-decoration: none; transform: translateX(2px); }
 
+    /* === RAG SOURCE CITATIONS === */
+    .citation-box {
+        margin: 4px 0 14px 44px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+    }
+    .citation-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--text-3);
+        margin-right: 4px;
+    }
+    .citation-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--brand-blue-soft);
+        color: var(--brand-blue);
+        border: 1px solid rgba(11, 63, 140, 0.16);
+        text-decoration: none;
+        transition: all .15s ease;
+    }
+    .citation-chip:hover {
+        background: var(--brand-blue);
+        color: #fff;
+        text-decoration: none;
+    }
+    .citation-chip .sim-pct {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        opacity: 0.85;
+    }
+
     /* === NEWS RESULT CARDS === */
     .news-list { margin: 6px 0 18px 44px; }
     .news-card {
@@ -861,6 +899,7 @@
         container.dataset.interactiveType = metadata.type;
 
         if (metadata.type === 'buttons')         renderButtons(container, metadata.options || []);
+        else if (metadata.type === 'citations') renderCitations(container, metadata.sources || []);
         else if (metadata.type === 'qa_results') renderQAResults(container, metadata.results || []);
         else if (metadata.type === 'news_results') renderNewsResults(container, metadata.results || []);
         else if (metadata.type === 'escalation_form') renderEscalationForm(container, metadata);
@@ -869,6 +908,24 @@
     }
 
     /* ---------- Renderers ---------- */
+    function renderCitations(container, sources) {
+        if (!sources || !sources.length) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'citation-box';
+        wrap.innerHTML = `<span class="citation-label"><i class="fas fa-link me-1"></i>Nguồn tham khảo:</span>`;
+        sources.forEach(src => {
+            const a = document.createElement('a');
+            a.className = 'citation-chip';
+            a.href = src.url || '#';
+            a.target = '_blank';
+            a.rel = 'noopener';
+            const icon = src.source_type === 'qa' ? 'fa-question-circle' : 'fa-book-open';
+            a.innerHTML = `<i class="fas ${icon}"></i><span>${escapeHtml(src.title)}</span><span class="sim-pct">${src.similarity}%</span>`;
+            wrap.appendChild(a);
+        });
+        container.appendChild(wrap);
+    }
+
     function renderButtons(container, options) {
         const wrap = document.createElement('div');
         wrap.className = 'opt-buttons';

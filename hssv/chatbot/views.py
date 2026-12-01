@@ -2,7 +2,7 @@ import json
 import logging
 
 from django.http import JsonResponse
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.views.decorators.http import require_POST, require_GET
 from django.views.decorators.csrf import csrf_protect
 from django.contrib.auth.decorators import login_required
@@ -216,8 +216,12 @@ def filter_options(request):
 
 @login_required
 def chat_history_list(request):
-    """Danh sách các phiên chat đã có của user (có phân trang 10 phiên/trang)."""
+    """Danh sách các phiên chat đã có của user (hỗ trợ tìm kiếm theo từ khóa, lọc trạng thái và phân trang)."""
     from django.core.paginator import Paginator
+    from django.db.models import Q
+
+    keyword = request.GET.get('q', '').strip()
+    state_filter = request.GET.get('state', '').strip()
 
     sessions = (
         ChatSession.objects
@@ -225,6 +229,13 @@ def chat_history_list(request):
         .order_by('-started_at')
         .prefetch_related('messages')
     )
+    if keyword:
+        sessions = sessions.filter(
+            Q(initial_question__icontains=keyword) |
+            Q(messages__content__icontains=keyword)
+        ).distinct()
+    if state_filter in ('active', 'escalated', 'completed', 'chatting'):
+        sessions = sessions.filter(state=state_filter)
 
     paginator = Paginator(sessions, 10)
     page_num = request.GET.get('page', 1)
@@ -235,8 +246,6 @@ def chat_history_list(request):
     for s in page.object_list:
         first_user_msg = s.messages.filter(role='user').first()
         last_msg = s.messages.order_by('-created_at').first()
-        # Preview: ưu tiên câu mô tả ban đầu, nếu rỗng thì lấy user message đầu tiên,
-        # nếu vẫn không có thì lấy bot message đầu (chỉ là greeting).
         if s.initial_question:
             preview = s.initial_question
         elif first_user_msg:
@@ -255,6 +264,32 @@ def chat_history_list(request):
         'items': items,
         'page': page,
         'paginator': paginator,
+        'keyword': keyword,
+        'state_filter': state_filter,
+    })
+
+
+@login_required
+@require_POST
+def report_message(request, message_id):
+    """Người dùng báo cáo tin nhắn chatbot không phù hợp hoặc sai lệch vào ContentReport."""
+    msg = get_object_or_404(ChatMessage.objects.select_related('session'), pk=message_id)
+    if msg.session.user_id and msg.session.user_id != request.user.id:
+        return JsonResponse({'error': 'Không có quyền báo cáo phiên chat của người khác.'}, status=403)
+
+    reason = (request.POST.get('reason') or '').strip() or 'Người dùng báo cáo nội dung cần kiểm duyệt'
+    report = ContentReport.objects.create(
+        source='chat',
+        chat_message=msg,
+        reporter=request.user,
+        content_user=msg.session.user,
+        snapshot_text=msg.content[:2000],
+        reason=reason[:200],
+    )
+    return JsonResponse({
+        'status': 'ok',
+        'report_id': report.id,
+        'message': 'Đã ghi nhận báo cáo của bạn để ban tư vấn kiểm tra.',
     })
 
 

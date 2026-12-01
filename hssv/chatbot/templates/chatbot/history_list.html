@@ -109,6 +109,24 @@
             </a>
         </div>
 
+        <form method="get" class="row g-2 mb-4">
+            <div class="col-md-7">
+                <input type="text" name="q" value="{{ keyword }}" class="form-control"
+                       placeholder="Tìm kiếm theo từ khóa nội dung hội thoại...">
+            </div>
+            <div class="col-md-3">
+                <select name="state" class="form-select" aria-label="Lọc theo trạng thái">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="chatting" {% if state_filter == 'chatting' %}selected{% endif %}>Đang trò chuyện</option>
+                    <option value="escalated" {% if state_filter == 'escalated' %}selected{% endif %}>Đã gửi tư vấn viên</option>
+                    <option value="completed" {% if state_filter == 'completed' %}selected{% endif %}>Hoàn tất</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-outline-primary"><i class="fas fa-search me-1"></i> Lọc</button>
+            </div>
+        </form>
+
         {% if items %}
         <div class="sessions-list">
             {% for item in items %}

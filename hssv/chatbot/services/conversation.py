@@ -214,6 +214,27 @@ def _smart_answer(session, user_text: str) -> List:
 
     out = [_msg(answer)]
 
+    # Đính kèm nguồn trích dẫn (Source Citations) từ Q&A và Cẩm nang/Tin tức RAG
+    sources = []
+    for q, sim in qa_list:
+        sources.append({
+            'source_type': 'qa',
+            'title': q.title,
+            'url': f"/question/{q.id}/",
+            'category': q.category.name if q.category else 'Hỏi đáp',
+            'similarity': round(sim * 100),
+        })
+    for n, sim in news_list:
+        sources.append({
+            'source_type': 'handbook' if n.category == 'handbook' else 'news',
+            'title': n.title,
+            'url': n.get_absolute_url(),
+            'category': n.get_category_display(),
+            'similarity': round(sim * 100),
+        })
+    if sources:
+        out.append(_msg('', metadata={'type': 'citations', 'sources': sources}))
+
     # Kiểm tra xem user có explicitly muốn xem gợi ý không
     wants_suggestion = 'gợi ý' in user_text.lower()
 
