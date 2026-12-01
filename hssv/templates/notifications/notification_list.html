@@ -20,46 +20,73 @@
         {% endif %}
     </div>
 
-    {% if page_obj %}
-    <div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4">
-        <div class="list-group list-group-flush">
-            {% for notif in page_obj %}
-            <a href="{% url 'notifications:mark_as_read' notif.pk %}" 
-               class="list-group-item list-group-item-action p-3 d-flex align-items-start gap-3 border-bottom {% if not notif.is_read %}bg-light border-start border-primary border-4{% endif %}">
-                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" 
-                     style="width: 42px; height: 42px; background: {% if not notif.is_read %}#e3f2fd{% else %}#f1f3f5{% endif %}; color: {% if not notif.is_read %}#0d6efd{% else %}#6c757d{% endif %};">
-                    <i class="fas {% if 'đáp' in notif.verb or 'trả lời' in notif.verb %}fa-comment-dots{% elif 'đánh giá' in notif.verb or 'sao' in notif.verb %}fa-star{% else %}fa-bell{% endif %}"></i>
-                </div>
-                <div class="flex-grow-1">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <span class="fw-semibold {% if not notif.is_read %}text-dark{% else %}text-secondary{% endif %}" style="font-size: 14.5px;">
-                            {{ notif.verb }}
-                        </span>
-                        {% if not notif.is_read %}
-                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill" style="font-size: 11px;">Mới</span>
-                        {% endif %}
-                    </div>
-                    <div class="small text-muted d-flex align-items-center gap-3">
-                        <span><i class="far fa-clock me-1"></i>{{ notif.created_at|date:"H:i - d/m/Y" }}</span>
-                        {% if notif.actor %}
-                        <span><i class="far fa-user me-1"></i>{{ notif.actor.get_full_name|default:notif.actor.username }}</span>
-                        {% endif %}
-                    </div>
-                </div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div class="btn-group btn-group-sm" role="group" aria-label="Lọc thông báo">
+            <a href="{% url 'notifications:list' %}" class="btn {% if status_filter == 'all' %}btn-primary{% else %}btn-outline-secondary{% endif %}">
+                Tất cả ({{ total_count }})
             </a>
-            {% endfor %}
+            <a href="?status=unread" class="btn {% if status_filter == 'unread' %}btn-primary{% else %}btn-outline-secondary{% endif %}">
+                Chưa đọc ({{ unread_count }})
+            </a>
+            <a href="?status=read" class="btn {% if status_filter == 'read' %}btn-primary{% else %}btn-outline-secondary{% endif %}">
+                Đã đọc
+            </a>
         </div>
     </div>
+
+    {% if page_obj %}
+    <form method="post" action="{% url 'notifications:mark_selected_as_read' %}">
+        {% csrf_token %}
+        <div class="d-flex justify-content-end mb-2">
+            <button type="submit" class="btn btn-outline-primary btn-sm rounded-pill">
+                <i class="fas fa-check me-1"></i>Đánh dấu mục đã chọn là đã đọc
+            </button>
+        </div>
+        <div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4">
+            <div class="list-group list-group-flush">
+                {% for notif in page_obj %}
+                <div class="list-group-item p-3 d-flex align-items-start gap-3 border-bottom {% if not notif.is_read %}bg-light border-start border-primary border-4{% endif %}">
+                    <div class="pt-2">
+                        <input type="checkbox" name="notif_ids" value="{{ notif.pk }}" class="form-check-input"
+                               aria-label="Chọn thông báo {{ notif.pk }}">
+                    </div>
+                    <a href="{% url 'notifications:mark_as_read' notif.pk %}" class="d-flex align-items-start gap-3 flex-grow-1 text-decoration-none">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" 
+                             style="width: 42px; height: 42px; background: {% if not notif.is_read %}#e3f2fd{% else %}#f1f3f5{% endif %}; color: {% if not notif.is_read %}#0d6efd{% else %}#6c757d{% endif %};">
+                            <i class="fas {% if 'đáp' in notif.verb or 'trả lời' in notif.verb %}fa-comment-dots{% elif 'đánh giá' in notif.verb or 'sao' in notif.verb %}fa-star{% else %}fa-bell{% endif %}"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-semibold {% if not notif.is_read %}text-dark{% else %}text-secondary{% endif %}" style="font-size: 14.5px;">
+                                    {{ notif.verb }}
+                                </span>
+                                {% if not notif.is_read %}
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill" style="font-size: 11px;">Mới</span>
+                                {% endif %}
+                            </div>
+                            <div class="small text-muted d-flex align-items-center gap-3">
+                                <span><i class="far fa-clock me-1"></i>{{ notif.created_at|date:"H:i - d/m/Y" }}</span>
+                                {% if notif.actor %}
+                                <span><i class="far fa-user me-1"></i>{{ notif.actor.get_full_name|default:notif.actor.username }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </form>
 
     {% if page_obj.has_other_pages %}
     <nav aria-label="Page navigation">
         <ul class="pagination justify-content-center">
             {% if page_obj.has_previous %}
-            <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">« Trước</a></li>
+            <li class="page-item"><a class="page-link" href="?{% if status_filter != 'all' %}status={{ status_filter }}&{% endif %}page={{ page_obj.previous_page_number }}">« Trước</a></li>
             {% endif %}
             <li class="page-item active"><span class="page-link">Trang {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
             {% if page_obj.has_next %}
-            <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Sau »</a></li>
+            <li class="page-item"><a class="page-link" href="?{% if status_filter != 'all' %}status={{ status_filter }}&{% endif %}page={{ page_obj.next_page_number }}">Sau »</a></li>
             {% endif %}
         </ul>
     </nav>

@@ -1,0 +1,147 @@
+Gemini chat lß╗ùi: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Fallback gemini-flash-lite-latest c┼⌐ng lß╗ùi: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Fallback gemini-2.5-flash c┼⌐ng lß╗ùi: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Kh├┤ng embed ─æ╞░ß╗úc query: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Gemini chat lß╗ùi: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Fallback gemini-flash-lite-latest c┼⌐ng lß╗ùi: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Fallback gemini-2.5-flash c┼⌐ng lß╗ùi: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Gemini chat lß╗ùi
+Traceback (most recent call last):
+  File "C:\Users\ADMIN\Downloads\Tieu luan\hssv\chatbot\services\conversation.py", line 194, in _smart_answer
+    answer = gemini_client.chat_with_history(
+        system_instruction=sys_prompt,
+    ...<3 lines>...
+        max_output_tokens=1024,
+    )
+  File "C:\Users\ADMIN\Downloads\Tieu luan\hssv\chatbot\services\gemini_client.py", line 189, in chat_with_history
+    response = client.models.generate_content(
+        model=CHAT_MODEL,
+        contents=contents,
+        config=config,
+    )
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\genai\models.py", line 6331, in generate_content
+    response = self._generate_content(
+        model=model, contents=contents, config=parsed_config
+    )
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\genai\models.py", line 4767, in _generate_content
+    response = self._api_client.request(
+        'post', path, request_dict, http_options
+    )
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1605, in request
+    response = self._request(http_request, http_options, stream=False)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1398, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 371, in iter
+    result = action(retry_state)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\tenacity\__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\genai\_api_client.py", line 1375, in _request_once
+    errors.APIError.raise_for_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\genai\errors.py", line 155, in raise_for_response
+    cls.raise_error(response.status_code, response_json, response)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\genai\errors.py", line 184, in raise_error
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Creating test database for alias 'default' ('test_tuvansinhvien')...
+
+ERR gemini-3.5-flash: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+ERR gemini-flash-latest: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+ERR gemini-3.1-flash-lite: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+ERR gemini-2.5-flash-lite: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Found 13 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles, widget_tweaks
+  Apply all migrations: accounts, admin, admin_panel, appointments, auth, chatbot, contenttypes, news, notifications, questions, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying questions.0001_initial... OK
+  Applying admin_panel.0001_initial... OK
+  Applying admin_panel.0002_advisorprofile_academic_title_and_more... OK
+  Applying admin_panel.0003_advisorprofile_avatar... OK
+  Applying appointments.0001_initial... OK
+  Applying questions.0002_question_is_public... OK
+  Applying news.0001_initial... OK
+  Applying news.0002_newslike... OK
+  Applying chatbot.0001_initial... OK
+  Applying chatbot.0002_chatmessage_metadata_and_more... OK
+  Applying chatbot.0003_newsembedding... OK
+  Applying chatbot.0004_contentreport... OK
+  Applying chatbot.0005_add_chatting_state... OK
+  Applying chatbot.0006_rename_chatbot_con_status_b50aa0_idx_chatbot_con_status_23fcdc_idx_and_more... OK
+  Applying news.0003_thumbnail_image... OK
+  Applying news.0004_comment_parent... OK
+  Applying news.0005_news_is_featured... OK
+  Applying news.0006_alter_news_category... OK
+  Applying notifications.0001_initial... OK
+  Applying questions.0003_question_views_count... OK
+  Applying questions.0004_question_is_anonymous_questionfeedback... OK
+  Applying questions.0005_answervote... OK
+test_tc20_rag_source_citations_attached (chatbot.tests.ChatbotWeek5TestCase.test_tc20_rag_source_citations_attached) ... ok
+test_tc21_chatbot_history_filter_and_content_report (chatbot.tests.ChatbotWeek5TestCase.test_tc21_chatbot_history_filter_and_content_report) ... ok
+test_tc18_handbook_category_and_rag_indexing (news.tests.HandbookRAGAndAccessibilityTestCase.test_tc18_handbook_category_and_rag_indexing) ... ok
+test_tc19_dark_mode_and_accessibility_landmarks (news.tests.HandbookRAGAndAccessibilityTestCase.test_tc19_dark_mode_and_accessibility_landmarks) ... ok
+test_tc22_notification_unread_filter_and_bulk_mark_read (notifications.tests.NotificationAndAnonymousFlowIntegrationTestCase.test_tc22_notification_unread_filter_and_bulk_mark_read) ... ok
+test_tc23_integration_anonymous_question_answer_notify_feedback (notifications.tests.NotificationAndAnonymousFlowIntegrationTestCase.test_tc23_integration_anonymous_question_answer_notify_feedback) ... ok
+test_tc15_answer_upvote_downvote_toggle_and_ranking (questions.tests.QuestionsWeek4TestCase.test_tc15_answer_upvote_downvote_toggle_and_ranking) ... Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#3: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#3: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+ok
+test_tc16_vote_private_question_permission_denied (questions.tests.QuestionsWeek4TestCase.test_tc16_vote_private_question_permission_denied) ... Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#4: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#4: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+ok
+test_tc17_advanced_search_multi_criteria_and_sorting (questions.tests.QuestionsWeek4TestCase.test_tc17_advanced_search_multi_criteria_and_sorting) ... Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#6: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#6: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#7: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+ok
+test_tc11_statistics_dashboard_time_filter (stats.tests.StatisticsAndModerationTestCase.test_tc11_statistics_dashboard_time_filter)
+[Test Case 11] - Kiß╗âm thß╗¡ bß╗Ö lß╗ìc thß╗¥i gian tr├¬n Dashboard Thß╗æng k├¬ ... ok
+test_tc12_query_optimization_aggregated_counts (stats.tests.StatisticsAndModerationTestCase.test_tc12_query_optimization_aggregated_counts)
+[Test Case 12] - Kiß╗âm thß╗¡ hiß╗çu n─âng truy vß║Ñn gom nh├│m CSDL ... ok
+test_tc13_block_unauthorized_user_from_stats (stats.tests.StatisticsAndModerationTestCase.test_tc13_block_unauthorized_user_from_stats)
+[Test Case 13] - Chß║╖n sinh vi├¬n th├┤ng th╞░ß╗¥ng truy cß║¡p trang Thß╗æng k├¬ Quß║ún trß╗ï ... ok
+test_tc14_content_moderation_service (stats.tests.StatisticsAndModerationTestCase.test_tc14_content_moderation_service)
+[Test Case 14] - Kiß╗âm duyß╗çt tß╗½ kh├│a kh├┤ng ph├╣ hß╗úp (Content Moderation) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 24.753s
+
+OK
+Destroying test database for alias 'default' ('test_tuvansinhvien')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
