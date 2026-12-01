@@ -2,10 +2,11 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.contrib import messages
-from django.db.models import Q, Count, F
-from django.http import HttpResponseForbidden
+from django.db.models import Q, Count, F, Sum
+from django.db.models.functions import Coalesce
+from django.http import HttpResponseForbidden, JsonResponse
 from django.core.paginator import Paginator
-from .models import Question, Answer, Major, QuestionCategory, Department, QuestionFeedback
+from .models import Question, Answer, AnswerVote, Major, QuestionCategory, Department, QuestionFeedback
 from .forms import QuestionForm, AnswerForm, QuestionSearchForm, QuestionFeedbackForm
 from admin_panel.models import AdvisorProfile
 from notifications.models import Notification
@@ -117,9 +118,23 @@ def question_detail(request, pk):
         Question.objects.filter(pk=question.pk).update(views_count=F('views_count') + 1)
         question.views_count += 1  # cập nhật local instance để template hiển thị đúng
 
-    answers = question.answers.all().select_related(
-        'user', 'user__advisorprofile', 'user__advisorprofile__department',
-    ).order_by('created_at')
+    answers = (
+        question.answers.all()
+        .select_related('user', 'user__advisorprofile', 'user__advisorprofile__department')
+        .annotate(vote_score=Coalesce(Sum('votes__value'), 0))
+        .order_by('-vote_score', 'created_at')
+    )
+
+    user_votes = {}
+    if request.user.is_authenticated:
+        user_votes = dict(
+            AnswerVote.objects.filter(
+                answer__question=question,
+                user=request.user,
+            ).values_list('answer_id', 'value')
+        )
+        for ans in answers:
+            ans.current_user_vote = user_votes.get(ans.id, 0)
 
     related_questions = _filter_visible_questions(
         Question.objects.filter(
@@ -145,11 +160,66 @@ def question_detail(request, pk):
         'question': question,
         'author_display': author_display,
         'answers': answers,
+        'user_votes': user_votes,
         'related_questions': related_questions,
         'feedback': feedback,
         'can_rate': can_rate,
         'feedback_form': feedback_form,
     })
+
+
+@login_required
+@require_POST
+def vote_answer(request, answer_id):
+    """
+    Bình chọn Upvote (+1) hoặc Downvote (-1) cho câu trả lời.
+    Nếu user bấm lại đúng loại vote đang chọn thì hủy vote (toggle).
+    Hỗ trợ cả POST form thường lẫn AJAX JSON request.
+    """
+    answer = get_object_or_404(Answer.objects.select_related('question'), pk=answer_id)
+    question = answer.question
+
+    if not question.can_view(request.user):
+        return HttpResponseForbidden("Bạn không có quyền bình chọn câu hỏi riêng tư này.")
+
+    raw_val = request.POST.get('value')
+    try:
+        value = int(raw_val)
+    except (TypeError, ValueError):
+        value = 0
+
+    if value not in (AnswerVote.UPVOTE, AnswerVote.DOWNVOTE):
+        if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+            return JsonResponse({'error': 'Giá trị bình chọn không hợp lệ.'}, status=400)
+        messages.error(request, 'Giá trị bình chọn không hợp lệ.')
+        return redirect('question_detail', pk=question.pk)
+
+    existing = AnswerVote.objects.filter(answer=answer, user=request.user).first()
+    if existing:
+        if existing.value == value:
+            existing.delete()
+            current_vote = 0
+        else:
+            existing.value = value
+            existing.save(update_fields=['value', 'updated_at'])
+            current_vote = value
+    else:
+        AnswerVote.objects.create(answer=answer, user=request.user, value=value)
+        current_vote = value
+
+    agg = AnswerVote.objects.filter(answer=answer).aggregate(
+        score=Coalesce(Sum('value'), 0)
+    )
+    score = agg['score']
+
+    if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+        return JsonResponse({
+            'answer_id': answer.id,
+            'score': score,
+            'user_vote': current_vote,
+        })
+
+    return redirect('question_detail', pk=question.pk)
 
 
 @login_required
@@ -193,25 +263,47 @@ def submit_question_feedback(request, pk):
 
 
 def search_questions(request):
+    """
+    Tìm kiếm & lọc câu hỏi đa tiêu chí (từ khóa, khoa/đơn vị, loại câu hỏi,
+    ngành học, mức sao đánh giá tối thiểu và sắp xếp theo lượt xem / hữu ích).
+    """
     form = QuestionSearchForm(request.GET)
-    questions = Question.objects.filter(status='answered')
+    questions = (
+        Question.objects.filter(status='answered')
+        .select_related('major', 'major__department', 'category', 'user', 'feedback')
+    )
 
+    sort_by = 'newest'
     if form.is_valid():
         query = form.cleaned_data.get('query')
+        department = form.cleaned_data.get('department')
         category = form.cleaned_data.get('category')
         major = form.cleaned_data.get('major')
+        min_rating = form.cleaned_data.get('min_rating')
+        sort_by = form.cleaned_data.get('sort_by') or 'newest'
 
         if query:
             questions = questions.filter(
                 Q(title__icontains=query) | Q(content__icontains=query)
             )
+        if department:
+            questions = questions.filter(major__department=department)
         if category:
             questions = questions.filter(category=category)
         if major:
             questions = questions.filter(major=major)
+        if min_rating:
+            questions = questions.filter(feedback__rating__gte=int(min_rating))
 
     questions = _filter_visible_questions(questions, request.user)
-    questions = questions.order_by('-created_at')
+    questions = questions.annotate(helpful_score=Coalesce(Sum('answers__votes__value'), 0))
+
+    if sort_by == 'views':
+        questions = questions.order_by('-views_count', '-created_at')
+    elif sort_by == 'helpful':
+        questions = questions.order_by('-helpful_score', '-views_count', '-created_at')
+    else:
+        questions = questions.order_by('-created_at')
 
     # Build query string without 'page' for pagination links
     query_params = request.GET.copy()
@@ -227,6 +319,7 @@ def search_questions(request):
         'questions': page_obj,
         'page_obj': page_obj,
         'page_query': page_query,
+        'sort_by': sort_by,
     })
 
 

@@ -99,8 +99,40 @@
                             <i class="fas fa-clock me-1"></i> {{ answer.created_at|date:"d/m/Y H:i" }}
                         </small>
                     </div>
-                    <div class="mb-0">
+                    <div class="mb-2">
                         {{ answer.content|linebreaks }}
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between pt-2 border-top flex-wrap gap-2">
+                        <div class="d-flex align-items-center gap-2 answer-vote-box" data-answer-id="{{ answer.id }}">
+                            {% if user.is_authenticated %}
+                            <form method="post" action="{% url 'vote_answer' answer.id %}" class="d-inline vote-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="value" value="1">
+                                <button type="submit"
+                                        class="btn btn-sm {% if answer.current_user_vote == 1 %}btn-success{% else %}btn-outline-success{% endif %} rounded-pill px-3"
+                                        aria-label="Bình chọn câu trả lời hữu ích">
+                                    <i class="fas fa-thumbs-up me-1"></i> Hữu ích
+                                </button>
+                            </form>
+                            <span class="badge bg-secondary-subtle text-body border px-2 py-1 vote-score-badge" aria-live="polite">
+                                Điểm: <strong class="vote-score-val">{{ answer.vote_score|default:0 }}</strong>
+                            </span>
+                            <form method="post" action="{% url 'vote_answer' answer.id %}" class="d-inline vote-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="value" value="-1">
+                                <button type="submit"
+                                        class="btn btn-sm {% if answer.current_user_vote == -1 %}btn-danger{% else %}btn-outline-secondary{% endif %} rounded-pill px-2"
+                                        aria-label="Đánh dấu câu trả lời chưa hữu ích">
+                                    <i class="fas fa-thumbs-down"></i>
+                                </button>
+                            </form>
+                            {% else %}
+                            <span class="badge bg-secondary-subtle text-body border px-2 py-1">
+                                <i class="fas fa-thumbs-up me-1 text-success"></i> Điểm hữu ích: {{ answer.vote_score|default:0 }}
+                            </span>
+                            <a href="{% url 'login' %}?next={{ request.path }}" class="small text-muted">Đăng nhập để bình chọn</a>
+                            {% endif %}
+                        </div>
                     </div>
                 </div>
                 {% endfor %}
@@ -271,4 +303,37 @@
 </div>
 
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.answer-vote-box .vote-form').forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            var box = form.closest('.answer-vote-box');
+            fetch(form.action, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRFToken': form.querySelector('[name=csrfmiddlewaretoken]').value
+                },
+                body: new FormData(form)
+            })
+            .then(function(res) { return res.ok ? res.json() : Promise.reject(res); })
+            .then(function(data) {
+                var scoreEl = box.querySelector('.vote-score-val');
+                if (scoreEl) scoreEl.textContent = data.score;
+                var upBtn = box.querySelector('input[value="1"]').closest('form').querySelector('button');
+                var downBtn = box.querySelector('input[value="-1"]').closest('form').querySelector('button');
+                upBtn.className = 'btn btn-sm rounded-pill px-3 ' + (data.user_vote === 1 ? 'btn-success' : 'btn-outline-success');
+                downBtn.className = 'btn btn-sm rounded-pill px-2 ' + (data.user_vote === -1 ? 'btn-danger' : 'btn-outline-secondary');
+            })
+            .catch(function() {
+                form.submit();
+            });
+        });
+    });
+});
+</script>
 {% endblock %}

@@ -1,5 +1,5 @@
 from django import forms
-from .models import Question, Answer, Major, QuestionCategory, QuestionFeedback
+from .models import Question, Answer, Department, Major, QuestionCategory, QuestionFeedback
 
 
 class QuestionForm(forms.ModelForm):
@@ -50,23 +50,51 @@ class AnswerForm(forms.ModelForm):
 
 
 class QuestionSearchForm(forms.Form):
+    SORT_CHOICES = (
+        ('newest', 'Mới nhất'),
+        ('views', 'Xem nhiều nhất'),
+        ('helpful', 'Hữu ích nhất (Điểm bình chọn cao)'),
+    )
+    RATING_CHOICES = (
+        ('', 'Tất cả mức đánh giá'),
+        ('4', 'Từ 4★ trở lên'),
+        ('5', 'Chỉ 5★ xuất sắc'),
+    )
+
     query = forms.CharField(
         label='Tìm kiếm',
         max_length=100,
         required=False,
-        widget=forms.TextInput(attrs={'placeholder': 'Nhập từ khóa tìm kiếm'})
+        widget=forms.TextInput(attrs={'placeholder': 'Nhập từ khóa tiêu đề hoặc nội dung...'})
+    )
+    department = forms.ModelChoiceField(
+        label='Khoa/Đơn vị',
+        queryset=Department.objects.all().order_by('name'),
+        required=False,
+        empty_label="Tất cả khoa/đơn vị"
     )
     category = forms.ModelChoiceField(
         label='Loại câu hỏi',
-        queryset=QuestionCategory.objects.all(),
+        queryset=QuestionCategory.objects.all().order_by('name'),
         required=False,
         empty_label="Tất cả loại câu hỏi"
     )
     major = forms.ModelChoiceField(
         label='Ngành học',
-        queryset=Major.objects.all(),
+        queryset=Major.objects.all().order_by('name'),
         required=False,
         empty_label="Tất cả ngành học"
+    )
+    min_rating = forms.ChoiceField(
+        label='Đánh giá chất lượng',
+        choices=RATING_CHOICES,
+        required=False,
+    )
+    sort_by = forms.ChoiceField(
+        label='Sắp xếp theo',
+        choices=SORT_CHOICES,
+        required=False,
+        initial='newest',
     )
 
 

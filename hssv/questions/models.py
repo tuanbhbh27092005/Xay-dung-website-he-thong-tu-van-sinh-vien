@@ -170,7 +170,60 @@ class Answer(models.Model):
     def __str__(self):
         return f"Trả lời cho {self.question.title}"
 
+    def get_vote_score(self):
+        """Tổng điểm bình chọn (Upvote +1 / Downvote -1) của câu trả lời."""
+        annotated = getattr(self, 'vote_score', None)
+        if annotated is not None:
+            return annotated
+        return sum(v.value for v in self.votes.all())
+
+    def get_upvotes_count(self):
+        return self.votes.filter(value=AnswerVote.UPVOTE).count()
+
+    def get_downvotes_count(self):
+        return self.votes.filter(value=AnswerVote.DOWNVOTE).count()
+
     class Meta:
         verbose_name = "Câu trả lời"
         verbose_name_plural = "Câu trả lời"
         ordering = ['created_at']
+
+
+class AnswerVote(models.Model):
+    """
+    Bình chọn tính hữu ích (Upvote/Downvote) cho câu trả lời.
+    (Tuần 4: Phạm Hoàng Thái Tuấn thiết kế cơ chế bình chọn và xếp hạng câu trả lời).
+    """
+    UPVOTE = 1
+    DOWNVOTE = -1
+    VOTE_CHOICES = (
+        (UPVOTE, 'Hữu ích (+1)'),
+        (DOWNVOTE, 'Chưa hữu ích (-1)'),
+    )
+
+    answer = models.ForeignKey(
+        Answer,
+        on_delete=models.CASCADE,
+        related_name='votes',
+        verbose_name="Câu trả lời"
+    )
+    user = models.ForeignKey(
+        CustomUser,
+        on_delete=models.CASCADE,
+        related_name='answer_votes',
+        verbose_name="Người bình chọn"
+    )
+    value = models.SmallIntegerField(choices=VOTE_CHOICES, verbose_name="Giá trị bình chọn")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Ngày bình chọn")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="Ngày cập nhật")
+
+    def __str__(self):
+        label = "Upvote" if self.value == self.UPVOTE else "Downvote"
+        return f"{self.user.username} {label} Answer#{self.answer_id}"
+
+    class Meta:
+        verbose_name = "Bình chọn câu trả lời"
+        verbose_name_plural = "Bình chọn câu trả lời"
+        unique_together = ('answer', 'user')
+        ordering = ['-created_at']
+
