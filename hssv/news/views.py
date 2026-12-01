@@ -35,11 +35,11 @@ def _require_advisor(view_func):
 # PUBLIC VIEWS
 # ============================================================
 def news_list(request):
-    """Danh sách tin tức công khai, hỗ trợ filter theo category."""
+    """Danh sách tin tức & cẩm nang công khai, hỗ trợ filter theo category."""
     # Ordering: tin nổi bật (is_featured=True) lên trước, sau đó theo ngày mới nhất
     qs = (
         News.objects.filter(is_published=True)
-        .select_related('author', 'department')
+        .select_related('author', 'department', 'embedding')
         .order_by('-is_featured', '-created_at')
     )
 
@@ -71,13 +71,49 @@ def news_list(request):
         'selected_cat': selected_cat,
         'keyword': keyword,
         'featured': featured,
+        'is_handbook_page': selected_cat == 'handbook',
+    })
+
+
+def handbook_list(request):
+    """
+    Phân hệ Cẩm nang học đường: hiển thị các bài viết quy chế, sổ tay sinh viên
+    đã được đồng bộ làm giàu tri thức cho Chatbot RAG.
+    (Tuần 4: Thân Thành Nam mở rộng phân hệ Cẩm nang & RAG knowledge enrichment).
+    """
+    qs = (
+        News.objects.filter(is_published=True, category='handbook')
+        .select_related('author', 'department', 'embedding')
+        .order_by('-is_featured', '-created_at')
+    )
+
+    keyword = request.GET.get('q', '').strip()
+    if keyword:
+        qs = qs.filter(
+            Q(title__icontains=keyword) |
+            Q(summary__icontains=keyword) |
+            Q(content__icontains=keyword)
+        )
+
+    paginator = Paginator(qs, 9)
+    page_num = request.GET.get('page', 1)
+    page = paginator.get_page(page_num)
+
+    return render(request, 'news/news_list.html', {
+        'page': page,
+        'news_list': page.object_list,
+        'categories': News.CATEGORY_CHOICES,
+        'selected_cat': 'handbook',
+        'keyword': keyword,
+        'featured': None,
+        'is_handbook_page': True,
     })
 
 
 def news_detail(request, slug):
     """Trang chi tiết tin + bình luận."""
     news = get_object_or_404(
-        News.objects.select_related('author', 'department'),
+        News.objects.select_related('author', 'department', 'embedding'),
         slug=slug, is_published=True,
     )
 

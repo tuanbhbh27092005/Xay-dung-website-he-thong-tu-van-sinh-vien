@@ -6,6 +6,7 @@ app_name = 'news'
 urlpatterns = [
     # Public
     path('', views.news_list, name='list'),
+    path('cam-nang/', views.handbook_list, name='handbook'),
 
     # Manage (cho tư vấn viên + admin) - đặt TRƯỚC <slug:slug> để route đúng
     path('manage/', views.manage_list, name='manage_list'),

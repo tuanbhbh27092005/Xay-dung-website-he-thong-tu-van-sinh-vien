@@ -152,11 +152,19 @@
 <section class="section-sm" style="padding-bottom: 0;">
     <div class="container">
         <div class="text-center mb-5">
-            <span class="eyebrow">HCMUTE Tin tức</span>
-            <h1 class="mt-2">Tin tức &amp; Bài viết</h1>
-            <p class="lead" style="max-width: 600px; margin: 12px auto 0;">
-                Cập nhật thông tin tuyển sinh, sự kiện, hoạt động khoa và các bài viết hữu ích cho sinh viên.
+            {% if is_handbook_page %}
+            <span class="eyebrow"><i class="fas fa-book-open me-1"></i> HCMUTE Cẩm nang &amp; Tri thức RAG</span>
+            <h1 class="mt-2">Cẩm nang học đường</h1>
+            <p class="lead" style="max-width: 620px; margin: 12px auto 0;">
+                Tổng hợp quy chế đào tạo, hướng dẫn thủ tục sinh viên và tài liệu chuẩn hóa phục vụ làm giàu tri thức Trợ lý AI.
             </p>
+            {% else %}
+            <span class="eyebrow">HCMUTE Tin tức</span>
+            <h1 class="mt-2">Tin tức &amp; Cẩm nang</h1>
+            <p class="lead" style="max-width: 600px; margin: 12px auto 0;">
+                Cập nhật thông tin tuyển sinh, sự kiện, cẩm nang học đường và các bài viết hữu ích cho sinh viên.
+            </p>
+            {% endif %}
         </div>
     </div>
 </section>
@@ -202,19 +210,19 @@
                 Tất cả
             </a>
             {% for code, label in categories %}
-            <a href="?cat={{ code }}" class="cat-tab {% if selected_cat == code %}active{% endif %}">
-                {{ label }}
+            <a href="{% if code == 'handbook' %}{% url 'news:handbook' %}{% else %}{% url 'news:list' %}?cat={{ code }}{% endif %}" class="cat-tab {% if selected_cat == code %}active{% endif %}">
+                {% if code == 'handbook' %}<i class="fas fa-book me-1"></i>{% endif %}{{ label }}
             </a>
             {% endfor %}
         </div>
 
         {# ─── SEARCH FORM ─── #}
         <form method="get" class="mb-4">
-            {% if selected_cat %}<input type="hidden" name="cat" value="{{ selected_cat }}">{% endif %}
+            {% if selected_cat and not is_handbook_page %}<input type="hidden" name="cat" value="{{ selected_cat }}">{% endif %}
             <div class="d-flex gap-2" style="max-width: 500px;">
                 <input type="text" name="q" value="{{ keyword }}" class="form-control"
-                       placeholder="Tìm kiếm tin tức theo từ khoá...">
-                <button type="submit" class="btn btn-blue"><i class="fas fa-search"></i></button>
+                       placeholder="Tìm kiếm tin tức, cẩm nang theo từ khoá...">
+                <button type="submit" class="btn btn-blue" aria-label="Tìm kiếm tin tức"><i class="fas fa-search"></i></button>
             </div>
         </form>
 
@@ -236,6 +244,9 @@
                             <span><i class="far fa-calendar"></i> {{ news.created_at|date:"d/m/Y" }}</span>
                             <span><i class="far fa-eye"></i> {{ news.views_count }}</span>
                             <span><i class="far fa-comment"></i> {{ news.comments.count }}</span>
+                            {% if news.is_rag_indexed %}
+                            <span class="text-success" title="Đã nạp vào kho tri thức RAG"><i class="fas fa-robot"></i> RAG</span>
+                            {% endif %}
                         </div>
                     </div>
                 </a>

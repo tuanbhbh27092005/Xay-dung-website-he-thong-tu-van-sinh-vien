@@ -15,6 +15,7 @@ def vi_slugify(s: str) -> str:
 
 class News(models.Model):
     CATEGORY_CHOICES = [
+        ('handbook', 'Cẩm nang học đường'),
         ('admission', 'Tuyển sinh'),
         ('event', 'Sự kiện'),
         ('school', 'Tin trường'),
@@ -132,6 +133,11 @@ class News(models.Model):
         """
         word_count = len((self.content or '').split())
         return max(1, round(word_count / 200))
+
+    @property
+    def is_rag_indexed(self):
+        """Kiểm tra bài viết/cẩm nang đã được vector hóa vào kho tri thức RAG chưa."""
+        return hasattr(self, 'embedding') and self.embedding is not None
 
 
 class NewsLike(models.Model):
