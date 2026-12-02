@@ -1,11 +1,11 @@
-Gemini chat lß╗ùi: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-Fallback gemini-flash-lite-latest c┼⌐ng lß╗ùi: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-Fallback gemini-2.5-flash c┼⌐ng lß╗ùi: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-Kh├┤ng embed ─æ╞░ß╗úc query: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-Gemini chat lß╗ùi: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-Fallback gemini-flash-lite-latest c┼⌐ng lß╗ùi: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-Fallback gemini-2.5-flash c┼⌐ng lß╗ùi: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-Gemini chat lß╗ùi
+Gemini chat lỗi: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-3.5-flash:generateContent on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+Fallback gemini-flash-lite-latest cũng lỗi: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-flash-lite-latest:generateContent on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+Fallback gemini-2.5-flash cũng lỗi: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-2.5-flash:generateContent on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+Không embed được query: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-embedding-001:batchEmbedContents on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+Gemini chat lỗi: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-3.5-flash:generateContent on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+Fallback gemini-flash-lite-latest cũng lỗi: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-flash-lite-latest:generateContent on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+Fallback gemini-2.5-flash cũng lỗi: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-2.5-flash:generateContent on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+Gemini chat lỗi
 Traceback (most recent call last):
   File "C:\Users\ADMIN\Downloads\Tieu luan\hssv\chatbot\services\conversation.py", line 194, in _smart_answer
     answer = gemini_client.chat_with_history(
@@ -57,13 +57,13 @@ Traceback (most recent call last):
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "C:\Users\ADMIN\AppData\Local\Programs\Python\Python313\Lib\site-packages\google\genai\errors.py", line 184, in raise_error
     raise ClientError(status_code, response_json, response)
-google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+google.genai.errors.ClientError: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-3.5-flash:generateContent on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
 Creating test database for alias 'default' ('test_tuvansinhvien')...
 
-ERR gemini-3.5-flash: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-ERR gemini-flash-latest: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-ERR gemini-3.1-flash-lite: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-ERR gemini-2.5-flash-lite: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+ERR gemini-3.5-flash: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-3.5-flash:generateContent on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+ERR gemini-flash-latest: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-flash-latest:generateContent on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+ERR gemini-3.1-flash-lite: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-3.1-flash-lite:generateContent on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+ERR gemini-2.5-flash-lite: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-2.5-flash-lite:generateContent on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
 Found 13 test(s).
 Operations to perform:
   Synchronize unmigrated apps: messages, staticfiles, widget_tweaks
@@ -118,27 +118,27 @@ test_tc18_handbook_category_and_rag_indexing (news.tests.HandbookRAGAndAccessibi
 test_tc19_dark_mode_and_accessibility_landmarks (news.tests.HandbookRAGAndAccessibilityTestCase.test_tc19_dark_mode_and_accessibility_landmarks) ... ok
 test_tc22_notification_unread_filter_and_bulk_mark_read (notifications.tests.NotificationAndAnonymousFlowIntegrationTestCase.test_tc22_notification_unread_filter_and_bulk_mark_read) ... ok
 test_tc23_integration_anonymous_question_answer_notify_feedback (notifications.tests.NotificationAndAnonymousFlowIntegrationTestCase.test_tc23_integration_anonymous_question_answer_notify_feedback) ... ok
-test_tc15_answer_upvote_downvote_toggle_and_ranking (questions.tests.QuestionsWeek4TestCase.test_tc15_answer_upvote_downvote_toggle_and_ranking) ... Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#3: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#3: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+test_tc15_answer_upvote_downvote_toggle_and_ranking (questions.tests.QuestionsWeek4TestCase.test_tc15_answer_upvote_downvote_toggle_and_ranking) ... Không tạo được embedding cho Q#3: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-embedding-001:batchEmbedContents on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+Không tạo được embedding cho Q#3: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-embedding-001:batchEmbedContents on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
 ok
-test_tc16_vote_private_question_permission_denied (questions.tests.QuestionsWeek4TestCase.test_tc16_vote_private_question_permission_denied) ... Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#4: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#4: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+test_tc16_vote_private_question_permission_denied (questions.tests.QuestionsWeek4TestCase.test_tc16_vote_private_question_permission_denied) ... Không tạo được embedding cho Q#4: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-embedding-001:batchEmbedContents on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+Không tạo được embedding cho Q#4: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-embedding-001:batchEmbedContents on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
 ok
-test_tc17_advanced_search_multi_criteria_and_sorting (questions.tests.QuestionsWeek4TestCase.test_tc17_advanced_search_multi_criteria_and_sorting) ... Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#6: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#6: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
-Kh├┤ng tß║ío ─æ╞░ß╗úc embedding cho Q#7: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+test_tc17_advanced_search_multi_criteria_and_sorting (questions.tests.QuestionsWeek4TestCase.test_tc17_advanced_search_multi_criteria_and_sorting) ... Không tạo được embedding cho Q#6: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-embedding-001:batchEmbedContents on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+Không tạo được embedding cho Q#6: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-embedding-001:batchEmbedContents on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
+Không tạo được embedding cho Q#7: 403 Forbidden. {'message': 'Request to POST /v1beta/models/gemini-embedding-001:batchEmbedContents on generativelanguage.googleapis.com not allowed by policy\n', 'status': 'Forbidden'}
 ok
 test_tc11_statistics_dashboard_time_filter (stats.tests.StatisticsAndModerationTestCase.test_tc11_statistics_dashboard_time_filter)
-[Test Case 11] - Kiß╗âm thß╗¡ bß╗Ö lß╗ìc thß╗¥i gian tr├¬n Dashboard Thß╗æng k├¬ ... ok
+[Test Case 11] - Kiểm thử bộ lọc thời gian trên Dashboard Thống kê ... ok
 test_tc12_query_optimization_aggregated_counts (stats.tests.StatisticsAndModerationTestCase.test_tc12_query_optimization_aggregated_counts)
-[Test Case 12] - Kiß╗âm thß╗¡ hiß╗çu n─âng truy vß║Ñn gom nh├│m CSDL ... ok
+[Test Case 12] - Kiểm thử hiệu năng truy vấn gom nhóm CSDL ... ok
 test_tc13_block_unauthorized_user_from_stats (stats.tests.StatisticsAndModerationTestCase.test_tc13_block_unauthorized_user_from_stats)
-[Test Case 13] - Chß║╖n sinh vi├¬n th├┤ng th╞░ß╗¥ng truy cß║¡p trang Thß╗æng k├¬ Quß║ún trß╗ï ... ok
+[Test Case 13] - Chặn sinh viên thông thường truy cập trang Thống kê Quản trị ... ok
 test_tc14_content_moderation_service (stats.tests.StatisticsAndModerationTestCase.test_tc14_content_moderation_service)
-[Test Case 14] - Kiß╗âm duyß╗çt tß╗½ kh├│a kh├┤ng ph├╣ hß╗úp (Content Moderation) ... ok
+[Test Case 14] - Kiểm duyệt từ khóa không phù hợp (Content Moderation) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 24.753s
+Ran 13 tests in 18.965s
 
 OK
 Destroying test database for alias 'default' ('test_tuvansinhvien')...
