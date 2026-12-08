@@ -712,14 +712,21 @@ def moderation_queue(request):
     from chatbot.models import ContentReport
     status_filter = request.GET.get('status', 'pending')
     source_filter = request.GET.get('source', '')
+    keyword = request.GET.get('q', '').strip()
 
     qs = ContentReport.objects.select_related(
-        'chat_message__session', 'comment__news', 'content_user', 'reviewed_by',
+        'chat_message__session', 'comment__news', 'content_user', 'reporter', 'reviewed_by',
     )
     if status_filter:
         qs = qs.filter(status=status_filter)
     if source_filter:
         qs = qs.filter(source=source_filter)
+    if keyword:
+        qs = qs.filter(
+            Q(snapshot_text__icontains=keyword) |
+            Q(reason__icontains=keyword) |
+            Q(content_user__username__icontains=keyword)
+        )
 
     qs = qs.order_by('-created_at')
 
@@ -733,10 +740,38 @@ def moderation_queue(request):
         'reports': qs[:100],  # limit hiển thị
         'status_filter': status_filter,
         'source_filter': source_filter,
+        'keyword': keyword,
         'counts': counts,
         'STATUS_CHOICES': ContentReport.STATUS_CHOICES,
         'SOURCE_CHOICES': ContentReport.SOURCE_CHOICES,
     })
+
+
+def _apply_moderation_decision(report, action: str, reviewer, note: str = '') -> None:
+    """Áp dụng quyết định kiểm duyệt lên 1 ContentReport và nội dung liên quan."""
+    if action == 'approved':
+        if report.source == 'comment' and report.comment:
+            if report.comment.has_sensitive and report.comment.is_hidden:
+                report.comment.is_hidden = False
+                report.comment.save(update_fields=['is_hidden'])
+    elif action == 'hidden':
+        if report.source == 'comment' and report.comment:
+            report.comment.is_hidden = True
+            report.comment.save(update_fields=['is_hidden'])
+    elif action == 'warned' and report.content_user:
+        Notification.notify(
+            recipient=report.content_user,
+            actor=reviewer,
+            verb='Cảnh báo nội dung: Bình luận/tin nhắn của bạn vi phạm quy chuẩn cộng đồng.',
+            target_url='/',
+        )
+
+    report.status = action
+    report.reviewed_by = reviewer
+    report.reviewed_at = timezone.now()
+    if note:
+        report.admin_note = note
+    report.save()
 
 
 @login_required
@@ -758,25 +793,37 @@ def moderation_action(request, report_id):
         messages.error(request, 'Hành động không hợp lệ.')
         return redirect('moderation_queue')
 
-    # Thực thi hậu quả
-    if action == 'approved':
-        # Khôi phục nội dung (nếu comment đang hidden vì sensitive → unhide)
-        if report.source == 'comment' and report.comment:
-            if report.comment.has_sensitive and report.comment.is_hidden:
-                report.comment.is_hidden = False
-                report.comment.save(update_fields=['is_hidden'])
-    elif action == 'hidden':
-        if report.source == 'comment' and report.comment:
-            report.comment.is_hidden = True
-            report.comment.save(update_fields=['is_hidden'])
-
-    # Update report
-    report.status = action
-    report.reviewed_by = request.user
-    report.reviewed_at = timezone.now()
-    if note:
-        report.admin_note = note
-    report.save()
+    _apply_moderation_decision(report, action, request.user, note=note)
 
     messages.success(request, f'Đã xử lý báo cáo #{report.id}.')
+    return redirect('moderation_queue')
+
+
+@login_required
+def moderation_bulk_action(request):
+    """Xử lý hàng loạt nhiều báo cáo ContentReport trong Moderation Queue."""
+    if not is_advisor(request.user):
+        messages.error(request, 'Bạn không có quyền.')
+        return redirect('home')
+
+    if request.method != 'POST':
+        return redirect('moderation_queue')
+
+    from chatbot.models import ContentReport
+
+    action = request.POST.get('action', '').strip()
+    raw_ids = request.POST.getlist('report_ids')
+    valid_ids = [int(i) for i in raw_ids if str(i).isdigit()]
+
+    if action not in {'approved', 'hidden', 'warned'} or not valid_ids:
+        messages.error(request, 'Vui lòng chọn ít nhất một báo cáo và hành động hợp lệ.')
+        return redirect('moderation_queue')
+
+    reports = ContentReport.objects.select_related('comment', 'content_user').filter(id__in=valid_ids)
+    processed = 0
+    for report in reports:
+        _apply_moderation_decision(report, action, request.user, note='Xử lý hàng loạt')
+        processed += 1
+
+    messages.success(request, f'Đã xử lý hàng loạt {processed} báo cáo.')
     return redirect('moderation_queue')

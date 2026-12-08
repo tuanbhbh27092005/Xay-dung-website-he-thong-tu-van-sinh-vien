@@ -141,19 +141,36 @@
     </a>
 </div>
 
-{# Source filter (dropdown) #}
-<div class="mb-3 d-flex gap-2 align-items-center">
-    <small class="muted">Lọc theo nguồn:</small>
-    <a href="?status={{ status_filter }}" class="btn btn-sm {% if not source_filter %}btn-primary{% else %}btn-light{% endif %}">Tất cả</a>
-    <a href="?status={{ status_filter }}&source=chat" class="btn btn-sm {% if source_filter == 'chat' %}btn-primary{% else %}btn-light{% endif %}">Chatbot</a>
-    <a href="?status={{ status_filter }}&source=comment" class="btn btn-sm {% if source_filter == 'comment' %}btn-primary{% else %}btn-light{% endif %}">Bình luận tin tức</a>
+{# Source filter + Search #}
+<div class="mb-3 d-flex flex-wrap justify-content-between gap-2 align-items-center">
+    <div class="d-flex gap-2 align-items-center">
+        <small class="muted">Lọc theo nguồn:</small>
+        <a href="?status={{ status_filter }}" class="btn btn-sm {% if not source_filter %}btn-primary{% else %}btn-light{% endif %}">Tất cả</a>
+        <a href="?status={{ status_filter }}&source=chat" class="btn btn-sm {% if source_filter == 'chat' %}btn-primary{% else %}btn-light{% endif %}">Chatbot</a>
+        <a href="?status={{ status_filter }}&source=comment" class="btn btn-sm {% if source_filter == 'comment' %}btn-primary{% else %}btn-light{% endif %}">Bình luận tin tức</a>
+    </div>
+    <form method="get" class="d-flex gap-2" style="max-width: 340px;">
+        <input type="hidden" name="status" value="{{ status_filter }}">
+        {% if source_filter %}<input type="hidden" name="source" value="{{ source_filter }}">{% endif %}
+        <input type="text" name="q" value="{{ keyword }}" class="form-control form-control-sm" placeholder="Tìm nội dung, lý do, user...">
+        <button type="submit" class="btn btn-sm btn-outline-primary"><i class="fas fa-search"></i></button>
+    </form>
 </div>
 
 {% if reports %}
+<form method="post" action="{% url 'moderation_bulk_action' %}" id="bulk-mod-form" class="mb-3 d-flex flex-wrap gap-2 align-items-center bg-light p-2 px-3 rounded border">
+    {% csrf_token %}
+    <small class="fw-semibold text-muted me-2"><i class="fas fa-tasks me-1"></i>Xử lý nhanh mục đã chọn:</small>
+    <button type="submit" name="action" value="approved" class="btn btn-sm btn-outline-success">Duyệt hàng loạt</button>
+    <button type="submit" name="action" value="hidden" class="btn btn-sm btn-outline-danger">Ẩn hàng loạt</button>
+    <button type="submit" name="action" value="warned" class="btn btn-sm btn-outline-warning text-dark">Cảnh báo hàng loạt</button>
+</form>
+
 <div class="reports-list">
     {% for r in reports %}
     <div class="mod-card status-{{ r.status }}">
         <div class="mod-meta">
+            <input type="checkbox" name="report_ids" value="{{ r.id }}" form="bulk-mod-form" class="form-check-input me-1" aria-label="Chọn báo cáo {{ r.id }}">
             <span class="badge-source {{ r.source }}">
                 {% if r.source == 'chat' %}<i class="fas fa-robot"></i>{% else %}<i class="far fa-comment"></i>{% endif %}
                 {{ r.get_source_display }}

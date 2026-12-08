@@ -27,5 +27,6 @@ urlpatterns = [
 
     # Content moderation
     path('moderation/', views.moderation_queue, name='moderation_queue'),
+    path('moderation/bulk-action/', views.moderation_bulk_action, name='moderation_bulk_action'),
     path('moderation/<int:report_id>/action/', views.moderation_action, name='moderation_action'),
 ]
