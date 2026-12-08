@@ -117,6 +117,10 @@ class Question(models.Model):
         verbose_name = "Câu hỏi"
         verbose_name_plural = "Câu hỏi"
         ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['status', 'is_public', '-created_at'], name='q_status_pub_created_idx'),
+            models.Index(fields=['status', '-views_count'], name='q_status_views_idx'),
+        ]
 
 
 class QuestionFeedback(models.Model):

@@ -88,6 +88,9 @@ class ChatMessage(models.Model):
         verbose_name = "Tin nhắn chat"
         verbose_name_plural = "Tin nhắn chat"
         ordering = ['created_at']
+        indexes = [
+            models.Index(fields=['session', 'role', 'created_at'], name='chatmsg_sess_role_time_idx'),
+        ]
 
     def __str__(self):
         return f"[{self.role}] {self.content[:50]}"

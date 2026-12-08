@@ -10,6 +10,7 @@ from django.contrib.auth.decorators import login_required
 from .models import ChatSession, ChatMessage, ContentReport
 from .services.conversation import handle_turn
 from .services import moderation
+from tuvansinhvien.rate_limit import check_rate_limit
 
 logger = logging.getLogger(__name__)
 
@@ -60,19 +61,14 @@ def chat_page(request):
 def send_message(request):
     """
     API endpoint nhận user input (text hoặc action), trả về list messages mới của bot.
-
-    Request body:
-        {"text": "...", "action": "select_dept", "value": 5}
-
-    Response:
-        {
-          "messages": [
-            {"id": 123, "role": "user", "content": "...", "metadata": null, "created_at": "..."},
-            {"id": 124, "role": "bot", "content": "...", "metadata": {...}, "created_at": "..."}
-          ],
-          "session_state": "collecting_major"
-        }
     """
+    limited, _ = check_rate_limit(request, scope='chatbot_send', limit=20, window_seconds=60)
+    if limited:
+        return JsonResponse(
+            {'error': 'Bạn gửi tin nhắn quá nhanh. Vui lòng chờ ít phút trước khi tiếp tục.'},
+            status=429,
+        )
+
     try:
         data = json.loads(request.body.decode('utf-8'))
     except (json.JSONDecodeError, UnicodeDecodeError):

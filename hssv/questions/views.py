@@ -10,6 +10,7 @@ from .models import Question, Answer, AnswerVote, Major, QuestionCategory, Depar
 from .forms import QuestionForm, AnswerForm, QuestionSearchForm, QuestionFeedbackForm
 from admin_panel.models import AdvisorProfile
 from notifications.models import Notification
+from tuvansinhvien.rate_limit import check_rate_limit
 
 
 # ============================================================
@@ -46,7 +47,10 @@ def home(request):
     (đã chuyển sang chatbot) → trang chủ ưu tiên những câu hỏi mà cộng đồng
     đã xem nhiều = có khả năng giải đáp được thắc mắc của người mới vào.
     """
-    qs = _filter_visible_questions(Question.objects.all(), request.user)
+    qs = _filter_visible_questions(
+        Question.objects.select_related('major', 'major__department', 'category', 'user'),
+        request.user,
+    )
     # Chỉ lấy câu đã được trả lời để landing page có giá trị tham khảo cao
     popular_qs = (
         qs.filter(status='answered')
@@ -79,6 +83,11 @@ def ask_question(request):
     Tạm giữ form cho backward compatibility / cho admin tự tạo.
     """
     if request.method == 'POST':
+        limited, _ = check_rate_limit(request, scope='ask_question', limit=5, window_seconds=60)
+        if limited:
+            messages.error(request, 'Bạn gửi câu hỏi quá nhanh. Vui lòng thử lại sau 1 phút.')
+            return render(request, 'questions/ask_question.html', {'form': QuestionForm(request.POST)}, status=429)
+
         form = QuestionForm(request.POST)
         if form.is_valid():
             question = form.save(commit=False)
@@ -328,7 +337,7 @@ def popular_questions(request):
     Câu hỏi thường gặp: hiển thị câu hỏi đã trả lời, sort theo lượt xem giảm dần.
     """
     qs = _filter_visible_questions(
-        Question.objects.filter(status='answered'),
+        Question.objects.filter(status='answered').select_related('major', 'major__department', 'category', 'user'),
         request.user,
     ).order_by('-views_count', '-created_at')
 
@@ -339,7 +348,7 @@ def popular_questions(request):
 
 def category_questions(request, category_id):
     category = get_object_or_404(QuestionCategory, id=category_id)
-    qs = Question.objects.filter(category=category)
+    qs = Question.objects.filter(category=category).select_related('major', 'major__department', 'category', 'user')
     qs = _filter_visible_questions(qs, request.user).order_by('-created_at')
 
     return render(request, 'questions/category_questions.html', {
@@ -350,7 +359,7 @@ def category_questions(request, category_id):
 
 def major_questions(request, major_id):
     major = get_object_or_404(Major, id=major_id)
-    qs = Question.objects.filter(major=major)
+    qs = Question.objects.filter(major=major).select_related('major', 'major__department', 'category', 'user')
     qs = _filter_visible_questions(qs, request.user).order_by('-created_at')
 
     return render(request, 'questions/major_questions.html', {
