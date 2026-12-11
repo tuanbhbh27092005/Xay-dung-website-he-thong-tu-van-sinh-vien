@@ -36,6 +36,9 @@
                 <li><a class="dropdown-item {% if time_filter == '1y' %}active{% endif %}" href="?time_filter=1y">1 năm gần nhất</a></li>
             </ul>
         </div>
+        <a href="{% url 'export_stats_csv' %}" class="btn btn-success btn-sm">
+            <i class="fas fa-file-csv me-1"></i> Xuất báo cáo CSV
+        </a>
         <a href="{% url 'manage_questions' %}?status=pending" class="btn btn-outline btn-sm">
             <i class="far fa-clock"></i> Câu chờ trả lời
         </a>

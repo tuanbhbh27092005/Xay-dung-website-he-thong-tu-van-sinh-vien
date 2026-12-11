@@ -18,15 +18,31 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from django.db import connection
+from django.http import JsonResponse
 from django.shortcuts import redirect
 from django.contrib.auth.decorators import login_required
+
 
 # View để chuyển hướng từ /admin sang trang admin panel
 @login_required
 def admin_redirect(request):
     return redirect('admin_dashboard')
 
+
+def health_check(request):
+    """Endpoint kiểm tra tình trạng sống của dịch vụ web và kết nối CSDL."""
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+            cursor.fetchone()
+        return JsonResponse({'status': 'ok', 'database': 'connected'})
+    except Exception as exc:
+        return JsonResponse({'status': 'error', 'detail': str(exc)}, status=503)
+
+
 urlpatterns = [
+    path('health/', health_check, name='health_check'),
     path('django-admin/', admin.site.urls),  # Đổi tên đường dẫn admin mặc định của Django
     path('admin/', admin_redirect, name='admin_redirect'),  # Thêm đường dẫn /admin để chuyển hướng
     path('', include('questions.urls')),

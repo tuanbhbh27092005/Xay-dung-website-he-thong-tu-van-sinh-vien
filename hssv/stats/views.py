@@ -2,11 +2,14 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db.models import Count, Q
+from django.http import HttpResponse
 from django.utils import timezone
 from questions.models import Question, Answer, Department, Major, QuestionCategory
+from chatbot.models import ChatSession, ChatMessage
 from admin_panel.models import AdvisorProfile
 from datetime import datetime
 import calendar
+import csv
 
 def is_admin(user):
     """Kiểm tra xem người dùng có phải là admin hay không"""
@@ -184,3 +187,61 @@ def department_statistics(request, pk):
         'majors': majors,
         'questions_by_month': questions_by_month
     })
+
+
+@login_required
+def export_stats_csv(request):
+    """
+    Xuất báo cáo thống kê tổng hợp từ dữ liệu Questions và Chatbot ra file CSV (tương thích Excel UTF-8 BOM).
+    (Tuần 7: Phạm Hoàng Thái Tuấn phát triển chức năng xuất báo cáo CSV/Excel).
+    """
+    if not is_admin(request.user):
+        messages.error(request, 'Bạn không có quyền xuất báo cáo thống kê.')
+        return redirect('home')
+
+    response = HttpResponse(content_type='text/csv; charset=utf-8-sig')
+    response['Content-Disposition'] = 'attachment; filename="hcmute_stats_report.csv"'
+    response.write('\ufeff')
+
+    writer = csv.writer(response)
+
+    # Phần 1: Tổng quan Hỏi - Đáp
+    total_q = Question.objects.count()
+    answered_q = Question.objects.filter(status='answered').count()
+    pending_q = Question.objects.filter(status='pending').count()
+    rate_q = round((answered_q / total_q) * 100, 1) if total_q else 0.0
+
+    writer.writerow(['PHAN 1: TONG QUAN HOI DAP (QUESTIONS)'])
+    writer.writerow(['Chi so', 'Gia tri'])
+    writer.writerow(['Tong so cau hoi', total_q])
+    writer.writerow(['Da tra loi', answered_q])
+    writer.writerow(['Chua tra loi', pending_q])
+    writer.writerow(['Ty le giai quyet (%)', rate_q])
+    writer.writerow([])
+
+    # Phần 2: Chi tiết theo Khoa/Đơn vị
+    writer.writerow(['PHAN 2: THONG KE THEO KHOA / DON VI'])
+    writer.writerow(['Khoa / Don vi', 'Tong cau hoi', 'Da tra loi', 'Chua tra loi'])
+    depts = Department.objects.annotate(
+        total=Count('major__question', distinct=True),
+        answered=Count('major__question', filter=Q(major__question__status='answered'), distinct=True),
+        pending=Count('major__question', filter=Q(major__question__status='pending'), distinct=True),
+    ).order_by('-total', 'name')
+    for d in depts:
+        writer.writerow([d.name, d.total, d.answered, d.pending])
+    writer.writerow([])
+
+    # Phần 3: Thống kê Chatbot AI
+    total_sessions = ChatSession.objects.count()
+    escalated_sessions = ChatSession.objects.filter(escalated_to_advisor=True).count()
+    completed_sessions = ChatSession.objects.filter(state='completed').count()
+    total_chat_msgs = ChatMessage.objects.count()
+
+    writer.writerow(['PHAN 3: THONG KE CHATBOT AI (CHATBOT)'])
+    writer.writerow(['Chi so', 'Gia tri'])
+    writer.writerow(['Tong phien hoi thoai', total_sessions])
+    writer.writerow(['Phien chuyen co van vien', escalated_sessions])
+    writer.writerow(['Phien hoan tat', completed_sessions])
+    writer.writerow(['Tong so tin nhan trao doi', total_chat_msgs])
+
+    return response

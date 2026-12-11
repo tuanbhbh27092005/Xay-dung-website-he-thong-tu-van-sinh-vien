@@ -120,3 +120,34 @@ class StatisticsAndModerationTestCase(TestCase):
         is_clean_status, bad_words = check(toxic_text)
         self.assertFalse(is_clean_status)
         self.assertTrue(len(bad_words) > 0)
+
+    def test_tc27_export_stats_csv_questions_and_chatbot(self):
+        """
+        [Test Case 27] - Xuất báo cáo thống kê CSV (Questions & Chatbot) và phân quyền admin
+        """
+        # Sinh viên thường không được xuất báo cáo CSV
+        self.client.login(username="student_user", password="studentpassword123")
+        res_denied = self.client.get(reverse('export_stats_csv'))
+        self.assertEqual(res_denied.status_code, 302)
+
+        # Admin xuất báo cáo thành công kèm UTF-8 BOM và đủ 3 phần số liệu
+        self.client.login(username="admin_user", password="adminpassword123")
+        res = self.client.get(reverse('export_stats_csv'))
+        self.assertEqual(res.status_code, 200)
+        self.assertIn('text/csv', res['Content-Type'])
+        body = res.content.decode('utf-8-sig')
+        self.assertIn('PHAN 1: TONG QUAN HOI DAP (QUESTIONS)', body)
+        self.assertIn('PHAN 2: THONG KE THEO KHOA / DON VI', body)
+        self.assertIn('PHAN 3: THONG KE CHATBOT AI (CHATBOT)', body)
+
+    def test_tc28_production_health_check_and_logging_config(self):
+        """
+        [Test Case 28] - Kiểm tra route /health/ kết nối CSDL và cấu hình LOGGING Production
+        """
+        from django.conf import settings
+        res = self.client.get(reverse('health_check'))
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertEqual(data['status'], 'ok')
+        self.assertEqual(data['database'], 'connected')
+        self.assertIn('file', settings.LOGGING['handlers'])
