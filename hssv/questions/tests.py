@@ -170,3 +170,47 @@ class QuestionsWeek4TestCase(TestCase):
         res_helpful = self.client.get(search_url, {'sort_by': 'helpful'})
         ids_helpful = [q.id for q in res_helpful.context['questions']]
         self.assertEqual(ids_helpful, [self.public_q.id, q_ck.id])
+
+    def test_tc29_user_guide_and_contact_pages_footer_links(self):
+        """
+        [Test Case 29] - Kiểm tra 2 trang mới Hướng dẫn sử dụng (/huong-dan/) và Liên hệ (/lien-he/)
+        """
+        guide_url = reverse('user_guide')
+        contact_url = reverse('contact')
+
+        res_guide = self.client.get(guide_url)
+        self.assertEqual(res_guide.status_code, 200)
+        self.assertContains(res_guide, 'Hướng dẫn sử dụng Hệ thống Tư vấn Sinh viên')
+
+        res_contact = self.client.get(contact_url)
+        self.assertEqual(res_contact.status_code, 200)
+        self.assertContains(res_contact, 'tuvan@hcmute.edu.vn')
+        self.assertContains(res_contact, 'Khoa Công nghệ Thông tin')
+
+        # Footer không còn link tĩnh '#' cho Hướng dẫn sử dụng / Liên hệ
+        home_res = self.client.get(reverse('home'))
+        self.assertContains(home_res, f'href="{guide_url}"')
+        self.assertContains(home_res, f'href="{contact_url}"')
+
+    def test_tc30_uat_page_response_time_sla(self):
+        """
+        [Test Case 30] - Đo thời gian phản hồi UAT từng trang trọng tâm (SLA < 1500ms)
+        """
+        import time
+        self.client.force_login(self.student1)
+        routes = [
+            ('Trang chủ', reverse('home')),
+            ('Tìm kiếm câu hỏi', reverse('search_questions')),
+            ('Cẩm nang học đường', reverse('news:handbook')),
+            ('Trợ lý AI Chatbot', reverse('chatbot:chat')),
+            ('Hướng dẫn sử dụng', reverse('user_guide')),
+            ('Liên hệ', reverse('contact')),
+            ('Health Check', reverse('health_check')),
+        ]
+        for label, url in routes:
+            t0 = time.perf_counter()
+            res = self.client.get(url)
+            elapsed_ms = (time.perf_counter() - t0) * 1000
+            print(f"[UAT] {label} ({url}): {res.status_code} in {elapsed_ms:.1f}ms")
+            self.assertEqual(res.status_code, 200, f"{label} ({url}) trả về {res.status_code}")
+            self.assertLess(elapsed_ms, 1500.0, f"{label} ({url}) phản hồi quá chậm: {elapsed_ms:.1f}ms")

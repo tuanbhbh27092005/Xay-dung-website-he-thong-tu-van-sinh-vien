@@ -13,4 +13,6 @@ urlpatterns = [
     path('category/<int:category_id>/', views.category_questions, name='category_questions'),
     path('major/<int:major_id>/', views.major_questions, name='major_questions'),
     path('advisors/', views.advisor_list, name='advisor_list'),
+    path('huong-dan/', views.user_guide, name='user_guide'),
+    path('lien-he/', views.contact_page, name='contact'),
 ] 

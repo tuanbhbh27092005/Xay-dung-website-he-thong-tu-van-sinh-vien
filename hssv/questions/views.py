@@ -398,3 +398,16 @@ def advisor_list(request):
         'selected_dept': selected_dept,
         'total': advisors_qs.count(),
     })
+
+
+def user_guide(request):
+    """Trang Hướng dẫn sử dụng Hệ thống Tư vấn Sinh viên HCMUTE."""
+    return render(request, 'questions/user_guide.html')
+
+
+def contact_page(request):
+    """Trang Liên hệ Ban Tư vấn & Văn phòng Khoa HCMUTE."""
+    departments = Department.objects.all().order_by('name')
+    return render(request, 'questions/contact.html', {
+        'departments': departments,
+    })

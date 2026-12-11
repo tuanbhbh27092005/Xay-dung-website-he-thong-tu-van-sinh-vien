@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Liên hệ · HCMUTE Tư Vấn Sinh Viên{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 960px;">
+    <div class="text-center mb-5">
+        <span class="eyebrow">Hỗ trợ sinh viên</span>
+        <h1 class="mt-2 fw-bold" style="color: var(--brand-blue);">Thông tin Liên hệ</h1>
+        <p class="lead">Trường Đại học Công Nghệ Kỹ thuật TP. Hồ Chí Minh (HCMUTE) · Cổng Tư vấn Sinh viên</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center">
+                <div class="fs-2 text-primary mb-2"><i class="fas fa-map-marker-alt"></i></div>
+                <h6 class="fw-bold">Địa chỉ</h6>
+                <p class="small text-secondary mb-0">Số 1 Võ Văn Ngân, Phường Linh Chiểu, TP. Thủ Đức, TP. Hồ Chí Minh</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center">
+                <div class="fs-2 text-danger mb-2"><i class="fas fa-envelope"></i></div>
+                <h6 class="fw-bold">Email hỗ trợ</h6>
+                <p class="small text-secondary mb-0">tuvan@hcmute.edu.vn</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center">
+                <div class="fs-2 text-success mb-2"><i class="fas fa-phone-alt"></i></div>
+                <h6 class="fw-bold">Điện thoại</h6>
+                <p class="small text-secondary mb-0">(028) 3722 1223 (Giờ hành chính)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h5 class="fw-bold mb-3" style="color: var(--brand-blue);"><i class="fas fa-building me-2"></i>Các Khoa / Đơn vị tham gia tư vấn</h5>
+        {% if departments %}
+        <div class="row g-3">
+            {% for dept in departments %}
+            <div class="col-md-6">
+                <div class="p-3 rounded-3 border bg-light">
+                    <div class="fw-bold">{{ dept.name }}</div>
+                    {% if dept.description %}
+                    <div class="small text-muted mt-1">{{ dept.description }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted small mb-0">Danh sách Khoa/Đơn vị đang được cập nhật từ hệ thống quản trị.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

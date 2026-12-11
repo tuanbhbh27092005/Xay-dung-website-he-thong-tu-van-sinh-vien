@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Hướng dẫn sử dụng · HCMUTE Tư Vấn Sinh Viên{% endblock %}
+
+{% block content %}
+<div class="container py-5" style="max-width: 960px;">
+    <div class="text-center mb-5">
+        <span class="eyebrow">Cẩm nang hệ thống</span>
+        <h1 class="mt-2 fw-bold" style="color: var(--brand-blue);">Hướng dẫn sử dụng Hệ thống Tư vấn Sinh viên</h1>
+        <p class="lead">Quy trình tra cứu học vụ, hỏi đáp cùng Trợ lý AI RAG và đặt lịch tư vấn 1-1 với Cố vấn học tập.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                <h5 class="fw-bold text-primary mb-3"><i class="fas fa-robot me-2 text-danger"></i>1. Hỏi đáp với Trợ lý AI RAG</h5>
+                <p class="text-secondary small mb-2">Truy cập mục <strong>Trợ lý AI</strong> trên thanh điều hướng để đặt câu hỏi bằng tiếng Việt tự nhiên về quy chế tín chỉ, học bổng, tốt nghiệp.</p>
+                <ul class="small text-secondary mb-0 ps-3">
+                    <li>Hệ thống tự động trích xuất nguồn tham khảo (Q&amp;A và Cẩm nang học đường).</li>
+                    <li>Nếu AI chưa giải đáp đúng vấn đề cá nhân, bấm nút chuyển câu hỏi trực tiếp tới Cố vấn khoa.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                <h5 class="fw-bold text-primary mb-3"><i class="fas fa-user-secret me-2"></i>2. Đặt câu hỏi Ẩn danh &amp; Bình chọn</h5>
+                <p class="text-secondary small mb-2">Khi có thắc mắc nhạy cảm (cảnh báo học vụ, nợ môn), sinh viên có thể bật chế độ <strong>Đặt câu hỏi ẩn danh</strong>.</p>
+                <ul class="small text-secondary mb-0 ps-3">
+                    <li>Danh tính được ẩn hoàn toàn với cộng đồng ("Sinh viên ẩn danh").</li>
+                    <li>Sau khi nhận câu trả lời, sinh viên có thể đánh giá sao (CSAT) và bình chọn Hữu ích (+1/-1).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                <h5 class="fw-bold text-primary mb-3"><i class="fas fa-calendar-check me-2"></i>3. Đặt lịch tư vấn 1-1</h5>
+                <p class="text-secondary small mb-2">Chọn mục <strong>Đặt lịch 1-1</strong>, chọn Cố vấn học tập thuộc Khoa/Ngành và khung giờ 30 phút còn trống.</p>
+                <ul class="small text-secondary mb-0 ps-3">
+                    <li>Hệ thống tự động khóa ca đã kín để chống trùng lịch.</li>
+                    <li>Nhận thông báo realtime trên chuông khi Cố vấn xác nhận hoặc cập nhật lịch hẹn.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+                <h5 class="fw-bold text-primary mb-3"><i class="fas fa-adjust me-2"></i>4. Giao diện Sáng/Tối &amp; Tiếp cận</h5>
+                <p class="text-secondary small mb-2">Nhấn biểu tượng Mặt trăng / Mặt trời trên thanh header để chuyển đổi giữa <strong>Light Mode</strong> và <strong>Dark Mode</strong>.</p>
+                <ul class="small text-secondary mb-0 ps-3">
+                    <li>Lựa chọn giao diện được lưu tự động trên trình duyệt.</li>
+                    <li>Hỗ trợ điều hướng bàn phím (Tab) với liên kết nhảy nhanh tới nội dung chính.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
