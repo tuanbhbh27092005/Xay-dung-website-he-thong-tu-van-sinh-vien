@@ -173,3 +173,44 @@ class Week6PerformanceSecurityModerationTestCase(TestCase):
         self.client.force_login(self.student2)
         idor_res = self.client.get(reverse('question_detail', args=[priv_q.id]))
         self.assertEqual(idor_res.status_code, 403)
+
+    def test_tc31_seed_defense_demo_idempotency(self):
+        """
+        [Test Case 31] - Kiểm thử lệnh seed_defense_demo nạp dữ liệu mẫu an toàn (idempotent)
+        """
+        from io import StringIO
+        from django.core.management import call_command
+        from appointments.models import AdvisorSchedule
+
+        out1 = StringIO()
+        call_command('seed_defense_demo', stdout=out1)
+        self.assertIn('Hoan tat seed_defense_demo', out1.getvalue())
+        self.assertEqual(News.objects.filter(category='handbook').count(), 2)
+        self.assertGreaterEqual(AdvisorSchedule.objects.count(), 2)
+
+        # Chạy lần 2 không được nhân bản dữ liệu
+        out2 = StringIO()
+        call_command('seed_defense_demo', stdout=out2)
+        self.assertEqual(News.objects.filter(category='handbook').count(), 2)
+
+    def test_tc32_regression_secondary_screens_dark_mode_and_responsive(self):
+        """
+        [Test Case 32] - Regression Test toàn bộ màn hình phụ (Dark Mode, Responsive & phân quyền)
+        """
+        # Guest truy cập các trang public chính và phụ đều ổn định
+        for url_name in ('home', 'news:list', 'news:handbook', 'search_questions', 'advisor_list', 'user_guide', 'contact'):
+            res = self.client.get(reverse(url_name))
+            self.assertEqual(res.status_code, 200)
+            self.assertContains(res, 'id="theme-toggle"')
+
+        # Sinh viên đăng nhập xem lịch sử chat, thông báo, đặt lịch 1-1
+        self.client.force_login(self.student1)
+        for url_name in ('chatbot:chat', 'chatbot:history', 'notifications:list', 'appointments:advisor_list'):
+            res = self.client.get(reverse(url_name))
+            self.assertEqual(res.status_code, 200)
+
+        # Cố vấn đăng nhập xem dashboard quản trị & moderation queue
+        self.client.force_login(self.advisor_user)
+        for url_name in ('admin_dashboard', 'moderation_queue', 'manage_questions'):
+            res = self.client.get(reverse(url_name))
+            self.assertEqual(res.status_code, 200)
