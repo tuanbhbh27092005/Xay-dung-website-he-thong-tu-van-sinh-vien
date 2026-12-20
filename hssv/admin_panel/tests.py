@@ -214,3 +214,55 @@ class Week6PerformanceSecurityModerationTestCase(TestCase):
         for url_name in ('admin_dashboard', 'moderation_queue', 'manage_questions'):
             res = self.client.get(reverse(url_name))
             self.assertEqual(res.status_code, 200)
+
+    def test_tc33_final_security_permission_matrix_and_env_config(self):
+        """
+        [Test Case 33] - Kiểm chứng ma trận phân quyền 4 vai trò và cấu hình bảo mật Production
+        """
+        from pathlib import Path
+        from django.conf import settings
+
+        # 1. Không hardcode GEMINI_API_KEY hay SECRET_KEY yếu cố định trong settings.py
+        settings_src = Path(settings.BASE_DIR / 'tuvansinhvien' / 'settings.py').read_text(encoding='utf-8')
+        self.assertNotIn('AIzaSy', settings_src)
+        self.assertIn("os.environ.get('GEMINI_API_KEY'", settings_src)
+
+        # 2. Ma trận phân quyền trên /stats/ và /stats/export/csv/:
+        # Guest & Student & Advisor (role='advisor') đều không được vào /stats/ hoặc export CSV
+        self.client.logout()
+        self.assertEqual(self.client.get(reverse('statistics_dashboard')).status_code, 302)
+
+        self.client.force_login(self.student1)
+        self.assertEqual(self.client.get(reverse('statistics_dashboard')).status_code, 302)
+        self.assertEqual(self.client.get(reverse('export_stats_csv')).status_code, 302)
+
+        self.client.force_login(self.advisor_user)
+        self.assertEqual(self.client.get(reverse('statistics_dashboard')).status_code, 302)
+        self.assertEqual(self.client.get(reverse('export_stats_csv')).status_code, 302)
+
+    def test_tc34_demo_script_three_roles_end_to_end(self):
+        """
+        [Test Case 34] - Kiểm chứng tự động kịch bản Demo 3 vai trò (Sinh viên, Cố vấn, Admin)
+        """
+        admin_user = CustomUser.objects.create_user(
+            username='admin_demo_t9',
+            password='Password123!',
+            user_type='advisor',
+        )
+        AdvisorProfile.objects.create(user=admin_user, role='admin', department=self.dept)
+
+        # Vai trò 1: Sinh viên truy cập các màn hình trọng tâm
+        self.client.force_login(self.student1)
+        for url_name in ('home', 'search_questions', 'news:handbook', 'chatbot:chat', 'appointments:advisor_list', 'notifications:list'):
+            self.assertEqual(self.client.get(reverse(url_name)).status_code, 200)
+
+        # Vai trò 2: Cố vấn truy cập Admin Panel & Moderation Queue
+        self.client.force_login(self.advisor_user)
+        for url_name in ('admin_dashboard', 'manage_questions', 'moderation_queue'):
+            self.assertEqual(self.client.get(reverse(url_name)).status_code, 200)
+
+        # Vai trò 3: Admin truy cập Stats Dashboard, Export CSV và Health Check
+        self.client.force_login(admin_user)
+        self.assertEqual(self.client.get(reverse('statistics_dashboard')).status_code, 200)
+        self.assertEqual(self.client.get(reverse('export_stats_csv')).status_code, 200)
+        self.assertEqual(self.client.get(reverse('health_check')).status_code, 200)
