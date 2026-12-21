@@ -47,6 +47,10 @@
 
 ---
 
-## BẰNG CHỨNG KIỂM CHỨNG TỰ ĐỘNG KỊCH BẢN DEMO
+## BẰNG CHỨNG KIỂM CHỨNG TỰ ĐỘNG & ẢNH CHỤP MÀN HÌNH 3 VAI TRÒ
 
-Kịch bản trên được mã hóa và kiểm chứng tự động qua `TC-34` (`test_tc34_demo_script_three_roles_end_to_end`) trong `hssv/admin_panel/tests.py` và lưu log chạy thực tế tại `docs/tests/week9_test_log.txt`.
+- Kiểm chứng tự động: `TC-34` (`test_tc34_demo_script_three_roles_end_to_end`) trong `hssv/admin_panel/tests.py` và log tại `docs/tests/week9_test_log.txt`.
+- Ảnh chụp màn hình thực tế lưu tại `docs/screenshots/`:
+  + Vai trò Sinh viên: [`docs/screenshots/01_student_home.png`](../screenshots/01_student_home.png) (`/`) và [`docs/screenshots/01_student_chatbot.png`](../screenshots/01_student_chatbot.png) (`/chatbot/`).
+  + Vai trò Cố vấn học tập: [`docs/screenshots/02_advisor_panel.png`](../screenshots/02_advisor_panel.png) (`/admin-panel/`).
+  + Vai trò Quản trị viên: [`docs/screenshots/03_admin_stats.png`](../screenshots/03_admin_stats.png) (`/stats/`).

@@ -28,5 +28,8 @@
   - `/` (Trang chủ): **46.57 RPS**, `avg = 209.2 ms`, `p50 = 135.8 ms`, `p95 = 602.7 ms`.
   - `/search/` (Tìm kiếm đa tiêu chí): **72.41 RPS**, `avg = 132.8 ms`, `p50 = 122.1 ms`, `p95 = 218.5 ms`.
   - `/health/` (Health Check MySQL): **647.89 RPS**, `avg = 13.7 ms`, `p50 = 13.2 ms`, `p95 = 23.6 ms`.
-- **Ảnh chụp minh chứng Demo trong repo (`docs/screenshots/`):**
-  - `01_student_home.png`: Ảnh chụp thực tế Trang chủ Cổng Tư vấn Sinh viên HCMUTE (`http://127.0.0.1:8099/`, `405 KB`).
+- **Ảnh chụp minh chứng Demo 3 vai trò trong repo (`docs/screenshots/`):**
+  - `01_student_home.png`: Trang chủ Cổng Tư vấn Sinh viên HCMUTE (`/`).
+  - `01_student_chatbot.png`: Vai trò Sinh viên — Giao diện Trợ lý AI Chatbot RAG (`/chatbot/`).
+  - `02_advisor_panel.png`: Vai trò Cố vấn học tập — Khu quản trị Cố vấn (`/admin-panel/`).
+  - `03_admin_stats.png`: Vai trò Quản trị viên — Bảng điều khiển Thống kê & Xuất CSV (`/stats/`).
