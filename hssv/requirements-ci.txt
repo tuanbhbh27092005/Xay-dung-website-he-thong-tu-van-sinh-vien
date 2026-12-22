@@ -1,0 +1,7 @@
+Django==6.0.3
+django-csp==4.0
+django-widget-tweaks==1.5.1
+google-genai==1.75.0
+mysqlclient==2.2.8
+pillow>=10.0.0
+python-dotenv>=1.0.0
