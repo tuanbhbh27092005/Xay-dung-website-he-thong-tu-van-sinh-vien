@@ -1,0 +1,109 @@
+Creating test database for alias 'default' ('test_tuvansinhvien')...
+
+Found 24 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles, widget_tweaks
+  Apply all migrations: accounts, admin, admin_panel, appointments, auth, chatbot, contenttypes, news, notifications, questions, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying questions.0001_initial... OK
+  Applying admin_panel.0001_initial... OK
+  Applying admin_panel.0002_advisorprofile_academic_title_and_more... OK
+  Applying admin_panel.0003_advisorprofile_avatar... OK
+  Applying appointments.0001_initial... OK
+  Applying questions.0002_question_is_public... OK
+  Applying news.0001_initial... OK
+  Applying news.0002_newslike... OK
+  Applying chatbot.0001_initial... OK
+  Applying chatbot.0002_chatmessage_metadata_and_more... OK
+  Applying chatbot.0003_newsembedding... OK
+  Applying chatbot.0004_contentreport... OK
+  Applying chatbot.0005_add_chatting_state... OK
+  Applying chatbot.0006_rename_chatbot_con_status_b50aa0_idx_chatbot_con_status_23fcdc_idx_and_more... OK
+  Applying chatbot.0007_chatmessage_chatmsg_sess_role_time_idx... OK
+  Applying news.0003_thumbnail_image... OK
+  Applying news.0004_comment_parent... OK
+  Applying news.0005_news_is_featured... OK
+  Applying news.0006_alter_news_category... OK
+  Applying notifications.0001_initial... OK
+  Applying questions.0003_question_views_count... OK
+  Applying questions.0004_question_is_anonymous_questionfeedback... OK
+  Applying questions.0005_answervote... OK
+  Applying questions.0006_question_q_status_pub_created_idx_and_more... OK
+test_tc24_n_plus_1_optimization_and_rate_limiting (admin_panel.tests.Week6PerformanceSecurityModerationTestCase.test_tc24_n_plus_1_optimization_and_rate_limiting) ... [2026-12-23 20:48:43,933] WARNING django.request: Too Many Requests: /chatbot/api/send/
+ok
+test_tc25_moderation_queue_search_and_bulk_action (admin_panel.tests.Week6PerformanceSecurityModerationTestCase.test_tc25_moderation_queue_search_and_bulk_action) ... ok
+test_tc26_security_csrf_xss_and_idor (admin_panel.tests.Week6PerformanceSecurityModerationTestCase.test_tc26_security_csrf_xss_and_idor) ... [2026-12-23 20:48:47,775] WARNING django.security.csrf: Forbidden (CSRF cookie not set.): /ask/
+[2026-12-23 20:48:47,815] WARNING django.request: Forbidden: /question/7/
+ok
+test_tc31_seed_defense_demo_idempotency (admin_panel.tests.Week6PerformanceSecurityModerationTestCase.test_tc31_seed_defense_demo_idempotency)
+[Test Case 31] - Kiểm thử lệnh seed_defense_demo nạp dữ liệu mẫu an toàn (idempotent) ... ok
+test_tc32_regression_secondary_screens_dark_mode_and_responsive (admin_panel.tests.Week6PerformanceSecurityModerationTestCase.test_tc32_regression_secondary_screens_dark_mode_and_responsive)
+[Test Case 32] - Regression Test toàn bộ màn hình phụ (Dark Mode, Responsive & phân quyền) ... ok
+test_tc33_final_security_permission_matrix_and_env_config (admin_panel.tests.Week6PerformanceSecurityModerationTestCase.test_tc33_final_security_permission_matrix_and_env_config)
+[Test Case 33] - Kiểm chứng ma trận phân quyền 4 vai trò và cấu hình bảo mật Production ... ok
+test_tc34_demo_script_three_roles_end_to_end (admin_panel.tests.Week6PerformanceSecurityModerationTestCase.test_tc34_demo_script_three_roles_end_to_end)
+[Test Case 34] - Kiểm chứng tự động kịch bản Demo 3 vai trò (Sinh viên, Cố vấn, Admin) ... ok
+test_tc20_rag_source_citations_attached (chatbot.tests.ChatbotWeek5TestCase.test_tc20_rag_source_citations_attached) ... ok
+test_tc21_chatbot_history_filter_and_content_report (chatbot.tests.ChatbotWeek5TestCase.test_tc21_chatbot_history_filter_and_content_report) ... [2026-12-23 20:49:01,994] WARNING django.request: Forbidden: /chatbot/api/report/64/
+ok
+test_tc18_handbook_category_and_rag_indexing (news.tests.HandbookRAGAndAccessibilityTestCase.test_tc18_handbook_category_and_rag_indexing) ... ok
+test_tc19_dark_mode_and_accessibility_landmarks (news.tests.HandbookRAGAndAccessibilityTestCase.test_tc19_dark_mode_and_accessibility_landmarks) ... ok
+test_tc22_notification_unread_filter_and_bulk_mark_read (notifications.tests.NotificationAndAnonymousFlowIntegrationTestCase.test_tc22_notification_unread_filter_and_bulk_mark_read) ... ok
+test_tc23_integration_anonymous_question_answer_notify_feedback (notifications.tests.NotificationAndAnonymousFlowIntegrationTestCase.test_tc23_integration_anonymous_question_answer_notify_feedback) ... ok
+test_tc15_answer_upvote_downvote_toggle_and_ranking (questions.tests.QuestionsWeek4TestCase.test_tc15_answer_upvote_downvote_toggle_and_ranking) ... ok
+test_tc16_vote_private_question_permission_denied (questions.tests.QuestionsWeek4TestCase.test_tc16_vote_private_question_permission_denied) ... [2026-12-23 20:49:11,724] WARNING django.request: Forbidden: /answer/9/vote/
+ok
+test_tc17_advanced_search_multi_criteria_and_sorting (questions.tests.QuestionsWeek4TestCase.test_tc17_advanced_search_multi_criteria_and_sorting) ... ok
+test_tc29_user_guide_and_contact_pages_footer_links (questions.tests.QuestionsWeek4TestCase.test_tc29_user_guide_and_contact_pages_footer_links)
+[Test Case 29] - Kiểm tra 2 trang mới Hướng dẫn sử dụng (/huong-dan/) và Liên hệ (/lien-he/) ... ok
+test_tc30_uat_page_response_time_sla (questions.tests.QuestionsWeek4TestCase.test_tc30_uat_page_response_time_sla)
+[Test Case 30] - Đo thời gian phản hồi UAT từng trang trọng tâm (SLA < 1500ms) ... ok
+test_tc11_statistics_dashboard_time_filter (stats.tests.StatisticsAndModerationTestCase.test_tc11_statistics_dashboard_time_filter)
+[Test Case 11] - Kiểm thử bộ lọc thời gian trên Dashboard Thống kê ... ok
+test_tc12_query_optimization_aggregated_counts (stats.tests.StatisticsAndModerationTestCase.test_tc12_query_optimization_aggregated_counts)
+[Test Case 12] - Kiểm thử hiệu năng truy vấn gom nhóm CSDL ... ok
+test_tc13_block_unauthorized_user_from_stats (stats.tests.StatisticsAndModerationTestCase.test_tc13_block_unauthorized_user_from_stats)
+[Test Case 13] - Chặn sinh viên thông thường truy cập trang Thống kê Quản trị ... ok
+test_tc14_content_moderation_service (stats.tests.StatisticsAndModerationTestCase.test_tc14_content_moderation_service)
+[Test Case 14] - Kiểm duyệt từ khóa không phù hợp (Content Moderation) ... ok
+test_tc27_export_stats_csv_questions_and_chatbot (stats.tests.StatisticsAndModerationTestCase.test_tc27_export_stats_csv_questions_and_chatbot)
+[Test Case 27] - Xuất báo cáo thống kê CSV (Questions & Chatbot) và phân quyền admin ... ok
+test_tc28_production_health_check_and_logging_config (stats.tests.StatisticsAndModerationTestCase.test_tc28_production_health_check_and_logging_config)
+[Test Case 28] - Kiểm tra route /health/ kết nối CSDL và cấu hình LOGGING Production ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 47.399s
+
+OK
+Destroying test database for alias 'default' ('test_tuvansinhvien')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+[UAT] Trang chủ (/): 200 in 11.2ms
+[UAT] Tìm kiếm câu hỏi (/search/): 200 in 17.4ms
+[UAT] Cẩm nang học đường (/news/cam-nang/): 200 in 8.4ms
+[UAT] Trợ lý AI Chatbot (/chatbot/): 200 in 9.9ms
+[UAT] Hướng dẫn sử dụng (/huong-dan/): 200 in 5.5ms
+[UAT] Liên hệ (/lien-he/): 200 in 6.0ms
+[UAT] Health Check (/health/): 200 in 0.4ms
