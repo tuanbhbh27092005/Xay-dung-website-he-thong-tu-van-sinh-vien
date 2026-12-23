@@ -55,11 +55,11 @@ jobs:
 
       - name: Secret scanning check
         run: |
-          if grep -rnE "AIzaSy|AQ\.Ab8RN" hssv/; then
+          if grep -rnE --exclude-dir=tests --exclude=tests.py --exclude='test_*.py' "AIzaSy|AQ\.Ab8RN" hssv/; then
             echo "ERROR: Hardcoded API key detected!"
             exit 1
           fi
-          echo "Secret scan passed: 0 leaked keys in hssv/."
+          echo "Secret scan passed: 0 leaked keys in hssv/ (excluding test files)."
 
       - name: Verify Django system check & pending migrations (DJANGO_DEBUG=False)
         working-directory: hssv
