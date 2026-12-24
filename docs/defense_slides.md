@@ -34,8 +34,8 @@
 - **Vai trò Admin:** `docs/screenshots/03_admin_stats.png` (Chart.js, xuất CSV UTF-8 BOM `/stats/export/csv/`, `/health/`).
 
 ## SLIDE 7 — KIỂM THỬ TỰ ĐỘNG & CI/CD
-- **24/24 test cases PASS (`OK`)** từ `TC-11` đến `TC-34` dưới `DJANGO_DEBUG=False` (`docs/tests/week10_test_log.txt`: `47.599s`).
-- **GitHub Actions CI (`.github/workflows/django_ci.yml`):** Tự động chạy MySQL 8.0, secret scan, `check`, `makemigrations --check`, `test`.
+- **24/24 test cases PASS (`OK`)** từ `TC-11` đến `TC-34` dưới `DJANGO_DEBUG=False` (`docs/tests/week12_test_log.txt`: `47.399s`, 0 lỗi 403/503).
+- **GitHub Actions CI (`.github/workflows/django_ci.yml`):** Tự động chạy MySQL 8.0, secret scan (loại trừ file/thư mục tests), `check`, `makemigrations --check`, `test` — Run #5 (`6da2db4`) đạt `completed / success` (12/12 bước xanh).
 
 ## SLIDE 8 — KẾT QUẢ KIỂM THỬ TẢI (LOAD TEST)
 - **180/180 requests HTTP 200 (`Err = 0`)** với 10 luồng song song (`docs/tests/week9_load_test_report.md`):
