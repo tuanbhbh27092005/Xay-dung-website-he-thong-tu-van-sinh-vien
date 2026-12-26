@@ -40,8 +40,8 @@ Hoạt động tư vấn học vụ truyền thống qua email hoặc văn phòn
 ## CHƯƠNG 3. KẾT QUẢ KIỂM THỬ, TẢI & NGHIỆM THU
 
 ### 3.1. Kiểm thử tự động & CI/CD (`docs/test_plan.md`, `.github/workflows/django_ci.yml`)
-- Tổng số ca kiểm thử tự động: **24 test cases (`TC-11` đến `TC-34`)** chạy dưới cấu hình Production `DJANGO_DEBUG=False` đạt **24/24 PASS (OK)** (`docs/tests/week12_test_log.txt`: `47.399s`, `System check: 0 silenced`, UAT 7 trang `0.4–17.4 ms`, 0 lỗi 403/503).
-- Tích hợp GitHub Actions tự động chạy MySQL 8.0 service, secret scan (`--exclude-dir=tests --exclude=tests.py --exclude='test_*.py'`), `manage.py check`, `makemigrations --check --dry-run` và `manage.py test -v 2`. Run #5 (`51348612884`, commit `6da2db4`) đạt **`completed / success` (12/12 bước xanh)**.
+- Tổng số ca kiểm thử tự động: **24 test cases (`TC-11` đến `TC-34`)** chạy dưới cấu hình Production `DJANGO_DEBUG=False` đạt **24/24 PASS (OK)** (`docs/tests/week13_test_log.txt`: `48.375s`, `System check: 0 silenced`, UAT 7 trang `0.5–12.8 ms`, 0 lỗi 403/503).
+- Tích hợp GitHub Actions tự động chạy MySQL 8.0 service, secret scan (`--exclude-dir=tests --exclude=tests.py --exclude='test_*.py'`), `manage.py check`, `makemigrations --check --dry-run` và `manage.py test -v 2`. Run #6 (`51640985943`, commit `ef9763c`) đạt **`completed / success` (12/12 bước xanh)**.
 
 ### 3.2. Kiểm thử tải đồng thời (`docs/tests/week9_load_test_report.md`)
 - Đo thực tế bằng `hssv/scripts/load_test_week9.py` (10 luồng song song, 60 request/endpoint, tổng **180 requests** tới server Django + MySQL):
@@ -54,7 +54,7 @@ Hoạt động tư vấn học vụ truyền thống qua email hoặc văn phòn
 
 ---
 
-## CHƯƠNG 4. TỔNG KẾT PHÂN CÔNG & THỜI GIAN THỰC HIỆN (TUẦN 8 – TUẦN 12)
+## CHƯƠNG 4. TỔNG KẾT PHÂN CÔNG & THỜI GIAN THỰC HIỆN (TUẦN 8 – TUẦN 13)
 
 *(Đã cập nhật bổ sung 2 giờ thực hiện commit `cd9e41a` chụp ảnh 3 vai trò ở Tuần 10 của Thân Thành Nam và đối chiếu đầy đủ các tuần gần nhất)*:
 
@@ -65,3 +65,4 @@ Hoạt động tư vấn học vụ truyền thống qua email hoặc văn phòn
 | Tuần 10 | GitHub Actions CI (`e9a9086`), `SRS/SDD`/`Test Plan`/`Coding Convention` (`27afb06`) | 12 giờ | Slide outline (`b154191`), Log `DEBUG=False` (`1c65024`), 3 ảnh demo (`cd9e41a` +2h) | 14 giờ |
 | Tuần 11 | Biên tập `final_report.md` (`af91ffd`), tối ưu `requirements-ci.txt` (`cb0bc86`) | 12 giờ | Hoàn thiện `defense_slides.md` & luyện demo (`f3f6708`), log `week11_test_log.txt` (`13991e4`) | 12 giờ |
 | Tuần 12 | Sửa secret scan CI (`54745c0`), migration `appointments/0002` (`6da2db4` - Run #5 xanh 12/12 bước) | 12 giờ | Kiểm thử với API key ổn định (`week12_test_log.txt` 24/24 OK trong `47.399s`, `6e9ba0a`) | 12 giờ |
+| Tuần 13 | Đồng bộ số liệu `final_report.md` & `defense_slides.md`, kiểm tra `seed_defense_demo` (`f21a7fd`) | 12 giờ | Tổng duyệt 10 slide & demo 3 vai trò (`week13_defense_rehearsal.md`), log `week13_test_log.txt` (`48.375s`, `ef9763c` - Run #6 xanh 12/12 bước) | 12 giờ |
